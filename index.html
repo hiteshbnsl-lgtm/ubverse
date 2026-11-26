@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBverse - 12 Apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Nunito:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a class-6 coder's own neon science lab - playful, bright, never babyish
+   IDEA: the UBverse website itself, grown into a space-station control deck
+   PICTURE: an animated starfield launch screen, then a neon tech-lab drawing
+   COLOUR and TYPE: Utkarsh's own #121212 night with pink #ff007f, cyan #00ffcc, yellow #ffcc00; Orbitron titles, Nunito text, JetBrains Mono code
+   LAYOUT: one centred column (max 980px), cards, sticky tabs, big touch targets for a tablet */
+:root{color-scheme:dark;--bg:#121212;--card:#1e1e2f;--card2:#2a2a42;--hover:#3a3a5c;--nav:#0a0a12;--code:#0d0d17;--pink:#ff007f;--cyan:#00ffcc;--yellow:#ffcc00;--green:#00e676;--red:#ff5252;--grey:#9a9ab0;--ink:#ffffff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{font-family:Orbitron,Nunito,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.pre{white-space:pre-line}
+.mono,code,pre,textarea.code{font-family:"JetBrains Mono",Consolas,monospace}
+.muted{color:var(--grey)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:0;border-radius:12px;background:var(--pink);color:#fff;font-weight:900;font-size:16px;text-decoration:none;transition:transform .12s,box-shadow .15s,filter .15s}
+.btn:hover{filter:brightness(1.15);box-shadow:0 0 18px rgba(255,0,127,.45)}
+.btn:active{transform:scale(.96)}
+.btn.dark{background:var(--card2)}
+.btn.dark:hover{box-shadow:0 0 14px rgba(0,255,204,.25)}
+.btn.cyan{background:var(--cyan);color:#121212}
+.btn.yellow{background:var(--yellow);color:#121212}
+.btn.green{background:var(--green);color:#121212}
+.btn.small{min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px}
+.btn.big{font-size:19px;padding:12px 26px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:8px max(4vw,14px);background:var(--nav);border-bottom:2px solid var(--pink)}
+.logo{font:900 22px Orbitron,sans-serif;color:var(--pink);background:none;border:0;padding:6px 0;letter-spacing:1px;text-shadow:0 0 12px rgba(255,0,127,.6)}
+.top .sub{color:var(--grey);font-weight:800;font-size:14px}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--cyan);font-weight:900;font-size:14px;white-space:nowrap}
+.pbar{width:120px;height:10px;border-radius:5px;background:var(--card2);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);transition:width .4s}
+@media(max-width:520px){.top .sub{display:none}.pbar{width:70px}}
+/* start screen */
+#start{position:fixed;inset:0;z-index:100;background:#121212;display:grid;place-items:center;text-align:center;overflow:hidden}
+#start canvas{position:absolute;inset:0;width:100%;height:100%}
+#start .inner{position:relative;padding:20px;max-width:900px}
+#start h1{font-size:clamp(30px,6.4vw,64px);font-weight:900;color:var(--pink);animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{color:#ff007f;text-shadow:0 0 22px rgba(255,0,127,.7)}25%{color:#ffcc00;text-shadow:0 0 22px rgba(255,204,0,.6)}50%{color:#00ffcc;text-shadow:0 0 22px rgba(0,255,204,.7)}75%{color:#7c4dff;text-shadow:0 0 22px rgba(124,77,255,.7)}}
+#start .tag{color:var(--cyan);font-weight:900;letter-spacing:2px;margin:14px 0 26px}
+#start .typed{min-height:5.2em;font-size:clamp(15px,2.4vw,21px);font-weight:800;white-space:pre-line}
+#start .rocket{font-size:52px;display:inline-block;transition:transform 1s cubic-bezier(.5,0,.9,.4)}
+#start.go .rocket{transform:translateY(-120vh)}
+#start.go .btn{opacity:0;transition:opacity .2s}
+#start.hide{opacity:0;transition:opacity .4s;pointer-events:none}
+/* cards and text */
+.card{background:var(--card);border:2px solid var(--c,var(--cyan));border-radius:16px;padding:16px 20px;margin:14px 0}
+.card>h3{color:var(--c,var(--cyan));font-size:18px;margin:0 0 8px}
+.card .note{color:var(--grey);font-size:14px;margin:-2px 0 8px}
+h2.big{font-size:clamp(26px,4vw,36px);color:var(--pink);margin:22px 0 8px}
+h3.sec{color:var(--yellow);font-size:19px;margin:22px 0 8px}
+.lead{font-size:18px;margin:0 0 6px}
+.info li{margin:4px 0}
+.info ul{margin:0;padding-left:4px;list-style:none}
+hr.neon{border:0;height:2px;background:var(--cyan);margin:24px 0;box-shadow:0 0 10px var(--cyan)}
+/* controls */
+.row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:6px 12px;align-items:center;margin:10px 0}
+.row>.lab{font-weight:900;font-size:15px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+input[type=text],textarea.plain{width:100%;background:var(--code);color:#fff;border:1px solid var(--card2);border-radius:10px;padding:10px 12px;font-size:16px}
+input[type=text]:focus,textarea:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 2px rgba(0,255,204,.25)}
+textarea.plain{resize:vertical;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:42px;padding:6px 14px;border:0;border-radius:10px;background:var(--card2);color:#fff;font-weight:800;font-size:15px}
+.chip.on{background:var(--on,var(--pink));color:#121212}
+.chip.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
+.swatches{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.swrow{display:flex;flex-wrap:wrap;gap:6px}
+.sw{width:38px;height:38px;border-radius:9px;border:3px solid var(--card);box-shadow:0 0 0 1px #444;padding:0}
+.sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--pink)}
+.more{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border-radius:10px;padding:4px 10px;font-weight:800;font-size:14px;min-height:42px;cursor:pointer}
+.more input{width:34px;height:30px;border:0;padding:0;background:none}
+.hex{color:var(--grey);font-size:14px}
+.slide{display:flex;align-items:center;gap:12px}
+.slide input{flex:1;accent-color:var(--pink);height:32px}
+.slide output{min-width:64px;font-weight:900;color:var(--cyan);text-align:right}
+.tog{min-height:42px;padding:6px 14px;border-radius:10px;border:2px solid var(--card2);background:var(--card);color:#fff;font-weight:800;font-size:15px}
+.tog.on{border-color:var(--cyan);color:var(--cyan)}
+/* code */
+.codebox{border:2px solid var(--cyan);border-radius:14px;overflow:hidden;background:var(--code);margin:8px 0}
+.codebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:#17172b}
+.dots{display:inline-flex;gap:6px;margin-right:4px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f56}
+.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
+.fname{color:var(--grey);font:14px "JetBrains Mono",monospace;margin-right:auto}
+pre.code,textarea.code{display:block;width:100%;margin:0;padding:14px 16px;background:var(--code);color:#e8e8f0;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;tab-size:2;border:0}
+textarea.code{resize:vertical;overflow-wrap:normal}
+pre.snippet{border-radius:12px;border:1px solid var(--card2);margin:0 0 12px}
+.c-t{color:#ff4fa3}.c-a{color:var(--yellow)}.c-s{color:#7dff9b}.c-c{color:#7c7c9a;font-style:italic}.c-sel{color:var(--yellow)}.c-p{color:#5fd7ff}.c-v{color:#ffb86c}.m{background:#8a6a00;color:#fff;border-radius:3px}
+.doctor{padding:12px 16px;border-top:1px solid var(--card2);font-weight:800;font-size:15px}
+.doctor ul{margin:6px 0 0;padding-left:20px}
+.doctor.ok{color:var(--green)}.doctor.bad{color:var(--yellow)}
+/* pretend browser */
+.browser{border-radius:12px;overflow:hidden;background:#dee1e6;border:1px solid var(--card2);margin:8px 0}
+.tabs-row{padding:6px 10px 0}
+.tabt{display:inline-block;max-width:70%;background:#fff;color:#202124;border-radius:8px 8px 0 0;padding:6px 16px;font:13px Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.addr{background:#fff;color:#5f6368;font:13px Arial,sans-serif;padding:7px 12px;border-bottom:1px solid #dadce0;white-space:nowrap;overflow:hidden}
+.browser iframe{display:block;width:100%;border:0;background:#fff}
+/* lesson tables */
+.lessons{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--cyan);border-radius:12px;overflow:hidden;margin:8px 0 18px;font-size:16px}
+.lessons th{background:var(--pink);color:#fff;padding:12px 10px;text-align:center}
+.lessons td{padding:12px 10px;border-top:1px solid #33335a;text-align:center}
+.lessons td:nth-child(2){text-align:left}
+.lessons tr.go{cursor:pointer}
+.lessons tr:nth-child(odd) td{background:#24243a}
+.lessons tr:nth-child(even) td{background:var(--card)}
+.lessons tr.go:hover td{background:#36365c}
+.lessons tr.here td{background:#3a1232}
+.lessons .lk{color:var(--cyan);font-weight:900;white-space:nowrap}
+.lessons tr.go:hover .lk{color:var(--yellow)}
+.st{font-weight:900;white-space:nowrap}
+@media(max-width:600px){.lessons{font-size:14px}.lessons td,.lessons th{padding:10px 6px}.lessons .lk{white-space:normal}}
+/* step page */
+.stephead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 18px;margin:22px 0 6px}
+.stephead h1{font-size:clamp(26px,4.4vw,40px);color:var(--pink);flex:1 1 380px}
+.crumb{color:var(--grey);font-weight:800;font-size:15px;margin-top:6px}
+.dotsrow{display:flex;align-items:center;gap:8px;margin:8px 0}
+.dotsrow b{width:14px;height:14px;border-radius:50%;border:2px solid var(--grey)}
+.dotsrow b.done{background:var(--cyan);border-color:var(--cyan)}
+.dotsrow b.now{width:18px;height:18px;background:var(--pink);border-color:var(--pink);box-shadow:0 0 10px var(--pink)}
+.tabsbar{position:sticky;top:58px;z-index:20;display:flex;gap:8px;padding:10px 0;margin:6px 0 4px;background:rgba(18,18,18,.94);backdrop-filter:blur(6px);overflow-x:auto;border-bottom:2px solid var(--card2)}
+.tabsbar .btn{flex:none}
+.tabsbar .btn[aria-selected=true]{background:var(--pink);box-shadow:0 0 16px rgba(255,0,127,.5)}
+.tabsbar .btn[aria-selected=false]{background:var(--card2)}
+.inside .itm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 0}
+.prevnext{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:28px 0 6px}
+.qopt{display:block;width:100%;text-align:left;min-height:46px;margin:6px 0;padding:10px 14px;border:0;border-radius:10px;background:var(--card2);color:#fff;font-weight:700;font-size:16px}
+.qopt:hover{background:var(--hover)}
+.qopt.right{background:#0d3b2a;color:var(--green)}
+.qopt.wrong{background:#3b1220;color:var(--red)}
+.qres{font-weight:900;margin-top:8px;min-height:1.5em}
+/* games */
+.game{background:var(--card);border:2px solid var(--c,var(--pink));border-radius:16px;padding:18px 20px;margin:12px 0}
+.game h3{color:var(--c,var(--pink));font-size:22px;margin-bottom:8px}
+.game .best{color:var(--yellow);font-weight:900;margin:10px 0 14px}
+.gtop{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:900;font-size:15px}
+.gtop .score{color:var(--cyan);margin-left:auto}.gtop .streak{color:var(--yellow)}
+.timer{height:9px;border-radius:5px;background:var(--card2);overflow:hidden;margin:10px 0 14px}
+.timer i{display:block;height:100%;width:100%;background:var(--cyan);transition:width .1s linear}
+.prompt{font-family:Nunito,sans-serif;font-size:20px;font-weight:900;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{min-height:58px;padding:10px 14px;border:3px solid transparent;border-radius:12px;background:var(--card2);color:#fff;font-weight:900;font-size:17px;overflow-wrap:anywhere}
+.opt:hover{background:var(--hover)}
+.opt.mono{font-family:"JetBrains Mono",monospace;font-size:15px}
+.opt.sw-opt{min-height:84px;font:900 15px "JetBrains Mono",monospace}
+.opt.right{border-color:var(--green);background-color:#0d3b2a;color:var(--green)}
+.opt.wrong{border-color:var(--red);background-color:#3b1220;color:var(--red)}
+.opt.sw-opt.right,.opt.sw-opt.wrong{background-color:revert-layer}
+.fb{font-weight:900;margin:12px 0 6px;min-height:1.5em}
+.fb.good{color:var(--green)}.fb.badf{color:var(--red)}
+.stars{font-size:44px;color:var(--yellow);letter-spacing:4px}
+.paper{background:#fff;color:#000;font-family:"Times New Roman",Times,serif;font-size:21px;padding:16px 20px;border-radius:10px;margin:0 0 12px}
+.paper table{border-collapse:collapse}.paper td,.paper th{border:1px solid #888;padding:6px 14px}.paper th{background:#ffe0ef}
+.paper ol,.paper ul{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{min-height:52px;padding:8px 10px;border:2px solid var(--card2);border-radius:10px;background:var(--card2);color:#fff;font:700 15px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.tile:hover{background:var(--hover)}
+.tile.shake{border-color:var(--red);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.catcher{border:2px solid var(--pink);border-radius:14px;overflow:hidden;background:#07071a;touch-action:manipulation}
+.catcher canvas{display:block;width:100%}
+/* tool previews */
+.bigswatch{height:130px;border-radius:14px;display:grid;place-items:center;font:900 28px "JetBrains Mono",monospace;margin:6px 0 10px;border:2px solid #333}
+.readout{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0}
+.readout code{background:var(--code);padding:8px 12px;border-radius:8px;color:var(--yellow);font-weight:700;overflow-wrap:anywhere}
+.palette{display:flex;flex-wrap:wrap;gap:10px}
+.palette button{width:62px;height:46px;border-radius:10px;border:2px solid #fff}
+.palette figure{margin:0;text-align:center;font:12px "JetBrains Mono",monospace;color:var(--grey)}
+.grad{height:110px;border-radius:12px;margin:8px 0}
+.stylebox{border-radius:14px;border:1px solid var(--card2);min-height:200px;display:flex;align-items:center;padding:20px 24px;overflow:hidden}
+.stylebox div{width:100%;overflow-wrap:anywhere;line-height:1.2}
+.hlab{background:#fff;color:#000;border-radius:10px;padding:10px 16px;font-family:"Times New Roman",serif;font-weight:700;min-height:70px;display:flex;align-items:center}
+.hcode{background:var(--code);color:var(--pink);font:700 15px "JetBrains Mono",monospace;padding:10px 14px;border-radius:10px;margin-top:8px}
+.rule{background:var(--code);color:var(--yellow);font:700 17px "JetBrains Mono",monospace;padding:10px 14px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
+.winners{font-size:14px;color:var(--grey);margin:4px 0 0;padding-left:18px}
+.cells{display:grid;gap:6px;margin:6px 0}
+.cells input{padding:8px}
+.cells input.h{color:var(--yellow);font-weight:800}
+.meter{display:grid;grid-template-columns:170px minmax(0,1fr) 190px;gap:10px;align-items:center;margin:8px 0;font-weight:800}
+.meter .bar{height:16px;border-radius:8px;background:var(--card2);position:relative;overflow:hidden}
+.meter .bar i{position:absolute;left:0;top:0;bottom:0}
+.meter .bar s{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+@media(max-width:600px){.meter{grid-template-columns:minmax(0,1fr)}}
+.tprev{--bg:#121212;--card:#1e1e2f;--text:#fff;--accent:#00ffcc;background:var(--bg);color:var(--text);border-radius:14px;overflow:hidden;border:1px solid var(--card2);transition:background .45s,color .45s}
+.tprev *{transition:background .45s,color .45s,border-color .45s}
+.tprev .tn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 16px;border-bottom:3px solid var(--accent)}
+.tprev .tl{font:900 18px Orbitron,sans-serif;color:var(--accent)}
+.tprev .tsw{margin-left:auto;background:var(--card);color:var(--text);border:0;border-radius:8px;padding:8px 12px;font-weight:800}
+.tprev .tc{margin:22px;max-width:440px;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:18px}
+.tprev .tc h4{color:var(--accent);font-size:18px;margin-bottom:8px}
+.tprev .tc button{margin-top:12px;background:var(--accent);border:0;border-radius:8px;padding:10px 18px;font-weight:900}
+.tprev .tf{padding:0 22px 16px;font-size:14px;opacity:.7}
+.fixnav{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--card2);min-height:200px}
+.fixnav nav ul{margin:0;padding:10px 16px}
+.fixnav nav a{display:block;padding:10px 16px;font:bold 17px Arial,sans-serif}
+.fixnav.hov nav a:hover{background:#ff007f;color:#fff!important}
+.fixnav .done{color:#1e1e2f;font-weight:900;text-align:center;padding:14px}
+/* home */
+.hero{text-align:center;padding:30px 0 10px}
+.hero h1{font-size:clamp(28px,5.4vw,50px);color:var(--pink);text-shadow:0 0 18px rgba(255,0,127,.5)}
+.hero p{font-weight:800;margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}
+.pill{border:1px solid currentColor;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:900;font-size:15px}
+.labpic{max-width:560px;margin:10px auto 18px;border:3px solid var(--cyan);border-radius:14px;overflow:hidden;box-shadow:0 0 24px rgba(0,255,204,.25);background:#0d0d1a}
+.labpic img,.labpic svg{display:block;width:100%;height:auto}
+.yt{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:900;font-size:18px}
+.foot{text-align:center;color:var(--grey);font-size:14px;margin-top:30px;border-top:1px solid var(--card2);padding-top:14px}
+.foot b{color:var(--pink);display:block;margin-top:4px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;background:var(--card);border:2px solid var(--cyan);border-radius:14px;padding:12px 18px;font-weight:800;max-width:min(90vw,560px);text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="start">
+  <canvas id="stars"></canvas>
+  <div class="inner">
+    <h1>WELCOME TO THE UBVERSE</h1>
+    <p class="tag">SCIENCE &nbsp;•&nbsp; TECH &nbsp;•&nbsp; FUN</p>
+    <p class="typed" id="typed"></p>
+    <div><span class="rocket">🚀</span></div>
+    <button class="btn big" id="startBtn" type="button">🚀 Start Journey</button>
+  </div>
+</div>
+<div id="app" hidden>
+  <header class="top">
+    <button class="logo" id="logo" type="button">UBVERSE</button>
+    <span class="sub">Science • Tech • Fun</span>
+    <div class="prog"><span id="progText">0/12</span><div class="pbar"><i id="progBar" style="width:0"></i></div></div>
+  </header>
+  <main class="wrap" id="view"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>window.UB_DATA = {"topics": [{"number": 1, "title": "Topic 1: HTML Coding Tutorials (Step-by-Step)", "about": "Start from zero and build real web pages with HTML.", "steps": [["coding", "HTML Basics"], ["coding_step2", "HTML Structure & Tags"], ["coding_step3", "Paragraphs & Line Breaks"], ["coding_step4", "How to Add Images"], ["coding_step5", "Adding Links & Buttons"], ["coding_step6", "Creating Lists (UL & OL)"], ["coding_step7", "Creating Tables in HTML"]]}, {"number": 2, "title": "Topic 2: Advanced Web Styling & Design", "about": "Moving beyond basics! Here we will learn how to design and style our website using CSS.", "steps": [["topic2_step1", "What is CSS & How it Works"], ["topic2_step2", "Adding Colors and Backgrounds"], ["topic2_step3", "Fonts and Text Styling"], ["topic2_step4", "Designing a Dark Mode Theme"], ["topic2_step5", "Creating a Stylish Navigation Bar"]]}], "steps": {"coding": {"lesson": {"emoji": "🌐", "intro": "HTML is the language of the web! Every website you visit - YouTube, Google, Wikipedia - is built with HTML. In this app you will make your very first web page.", "sections": [["What is HTML?", "HTML stands for HyperText Markup Language. It is not a programming language like Python - it is a MARKUP language. It uses special labels called TAGS to tell the browser what each part of the page is: a heading, a paragraph, a picture, a link and so on."], ["What is a Tag?", "A tag is a word written inside angle brackets  < >.  Most tags come in pairs:\n•   Opening tag:   <h1>\n•   Closing tag:   <\/h1>     (notice the  /  slash)\nWhatever you write between them is the CONTENT. Opening tag + content + closing tag = an ELEMENT."], ["How to make your first web page", "1.   Open Notepad (or a code editor like VS Code).\n2.   Type the example code below.\n3.   Click  File → Save As  and name it   myfirstpage.html\n4.   Double-click the file - it opens in your browser!\nOr press  ▶ Run  below to see it instantly."]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>My First Web Page<\/title>\n  <\/head>\n  <body>\n    <h1>Hello, World!<\/h1>\n    <p>This is my very first web page.<\/p>\n    <p>I am learning HTML at UBverse.<\/p>\n  <\/body>\n<\/html>\n", "points": ["HTML = HyperText Markup Language", "Tags are written inside  < >  brackets", "Closing tags have a slash:  <\/p>", "Save your files with the  .html  extension"], "tip": "Right-click on any website and choose 'View Page Source' to see its HTML. Even giant websites use the same tags you are learning!", "quiz": [{"question": "What does HTML stand for?", "options": ["HighText Machine Language", "HyperText Markup Language", "HyperTool Multi Language", "Home Tool Markup Language"], "answer": 1, "explain": "HTML = HyperText Markup Language."}, {"question": "Which one is a CLOSING tag?", "options": ["<p>", "<\/p>", "<p/>", "(p)"], "answer": 1, "explain": "Closing tags have a slash after the < sign."}, {"question": "What should the file name of a web page end with?", "options": [".py", ".txt", ".html", ".exe"], "answer": 2, "explain": "Web pages are saved as .html files."}], "tabs": [["🛠  Page Maker", "build_tool", "Fill in boxes and watch UBverse write the HTML for you"], ["🎮  Tag Catcher", "build_game", "Catch the REAL tags falling from the sky, avoid the fake ones!"]]}, "data": {"REAL_TAGS": ["<h1>", "<p>", "<b>", "<i>", "<u>", "<br>", "<hr>", "<img>", "<a>", "<ul>", "<li>", "<table>", "<body>", "<head>", "<title>", "<div>", "<html>", "<button>", "<ol>", "<mark>", "<h2>", "<tr>"], "FAKE_TAGS": ["<cat>", "<pizza>", "<jump>", "<bold>", "<txt>", "<para>", "<heading>", "<robot>", "<big7>", "<photo>", "<colour>", "<hello>", "<dance>", "<write>", "<bigtext>"]}}, "coding_step2": {"lesson": {"emoji": "🧱", "intro": "Just like your body has a skeleton, every web page has the same basic structure. Once you learn it, you can build ANY page on top of it.", "sections": [["The skeleton of every web page", "•   <!DOCTYPE html>   tells the browser: this is a modern HTML5 page.\n•   <html>   is the root - everything else goes inside it.\n•   <head>   holds information ABOUT the page. It is not shown.\n•   <title>   is the text shown on the browser tab.\n•   <body>   holds everything you SEE on the page."], ["Headings:  <h1>  to  <h6>", "HTML has six heading sizes. <h1> is the biggest and most important, <h6> is the smallest. Use one <h1> for the main title of the page, then <h2>, <h3> ... for smaller sub-headings."], ["Nesting - tags inside tags", "Tags can be put inside other tags, like boxes inside boxes. Always close the INNER tag first:\n✔   Correct:   <p><b>Hello<\/b><\/p>\n✘   Wrong:     <p><b>Hello<\/p><\/b>"]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>UBverse - Structure<\/title>\n  <\/head>\n  <body>\n    <h1>Heading 1 - The Biggest<\/h1>\n    <h2>Heading 2<\/h2>\n    <h3>Heading 3<\/h3>\n    <h4>Heading 4<\/h4>\n    <h5>Heading 5<\/h5>\n    <h6>Heading 6 - The Smallest<\/h6>\n    <p>Look at the browser tab - that text comes from the title tag.<\/p>\n  <\/body>\n<\/html>\n", "points": ["<head> = information,  <body> = what you see", "<title> puts text on the browser tab", "<h1> is the biggest heading,  <h6> the smallest", "Close inner tags first (proper nesting)"], "tip": "Indent (add spaces before) tags that sit inside other tags. The browser does not care, but it makes your code MUCH easier to read.", "quiz": [{"question": "Which tag holds all the content you can SEE on the page?", "options": ["<head>", "<title>", "<body>", "<meta>"], "answer": 2, "explain": "<body> holds everything visible."}, {"question": "Which heading is the BIGGEST?", "options": ["<h6>", "<h1>", "<h3>", "<heading>"], "answer": 1, "explain": "h1 is the biggest and most important heading."}, {"question": "Which line is nested correctly?", "options": ["<p><b>Hi<\/p><\/b>", "<p><b>Hi<\/b><\/p>", "<b><p>Hi<\/b><\/p>", "<\/p>Hi<p>"], "answer": 1, "explain": "The inner tag <b> is closed first, then <\/p>."}], "tabs": [["🩺  Tag Doctor", "build_tool", "Find mistakes in HTML code + see all 6 heading sizes"], ["🎮  Skeleton Builder", "build_game", "Click the lines in the right order to build web pages"]]}, "data": {"SICK_PAGES": ["<html>\n  <head>\n    <title>Robot Page<\/title>\n  <\/head>\n  <body>\n    <h1>My <b>Robot<\/h1><\/b>\n    <p>Robots are cool\n  <\/body>\n<\/html>", "<!DOCTYPE html>\n<html>\n  <head>\n    <titel>Space<\/titel>\n  <\/head>\n  <body>\n    <h1>Planets<\/h2>\n    <p>Mars is <i>red<\/p>\n    <bold>Wow!<\/bold>\n  <\/body>\n<\/html>", "<!DOCTYPE html>\n<html>\n  <body>\n    <h2>Cricket<\/h2>\n    <p>Virat hits a six!<br><\/br><\/p>\n    <img src=\"bat.png\">\n  <\/body>\n<\/html>"], "HEALTHY_PAGE": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Healthy Page<\/title>\n  <\/head>\n  <body>\n    <h1>My <b>Robot<\/b><\/h1>\n    <p>Robots are cool!<\/p>\n  <\/body>\n<\/html>", "SKELETON_ROUNDS": [{"title": "The basic skeleton", "hint": "Build the smallest complete web page. Start with the DOCTYPE!", "pieces": ["<!DOCTYPE html>", "<html>", "<head>", "<title>My Page<\/title>", "<\/head>", "<body>", "<h1>Hello!<\/h1>", "<\/body>", "<\/html>"], "extras": ["<bodyy>", "<\/htm>"], "why": {"<bodyy>": "<bodyy> is a spelling mistake - it should be <body>.", "<\/htm>": "<\/htm> is missing an L - it should be <\/html>."}, "done": "That is the skeleton of EVERY web page!"}, {"title": "A page about robots", "hint": "Head first (with the title), then the body with h1, h2 and p.", "pieces": ["<!DOCTYPE html>", "<html>", "<head>", "<title>Robots<\/title>", "<\/head>", "<body>", "<h1>Robots<\/h1>", "<h2>Why I love them<\/h2>", "<p>They are smart!<\/p>", "<\/body>", "<\/html>"], "extras": ["<title>", "<h7>Tiny<\/h7>"], "why": {"<title>": "The title is already a full piece: <title>Robots<\/title>.", "<h7>Tiny<\/h7>": "There is no <h7>! Headings go from h1 to h6."}, "done": "Big heading first, then smaller ones - perfect order."}, {"title": "Nesting challenge", "hint": "Make:  <p><b>Super<\/b> Robot<\/p>   - inner tags close first!", "lines": false, "pieces": ["<p>", "<b>", "Super", "<\/b>", " Robot", "<\/p>"], "extras": ["<\/br>", "<bb>"], "why": {"<\/br>": "<br> never needs a closing tag.", "<bb>": "<bb> is not a real tag."}, "done": "You closed <b> before <\/p> - that is proper nesting!"}], "HEADING_PX": {"1": 32, "2": 24, "3": 19, "4": 16, "5": 13, "6": 11}}}, "coding_step3": {"lesson": {"emoji": "✍", "intro": "Text is the heart of most web pages. In this app you will learn how to write paragraphs, break lines, draw separator lines and make words bold or italic.", "sections": [["Paragraphs with  <p>", "Every <p> starts on a new line with some empty space above and below it. Surprise: the browser IGNORES extra spaces and Enter presses in your code! Text typed on many lines inside one <p> still shows as one paragraph."], ["Line breaks with  <br>", "<br> moves the text to the next line WITHOUT starting a new paragraph. It is an EMPTY tag - it has no closing tag. Perfect for poems and addresses."], ["Separator line with  <hr>", "<hr> draws a horizontal line across the page to separate sections. It is also an empty tag."], ["Bold, italic and more", "•   <b>  or  <strong>   →   bold text\n•   <i>  or  <em>   →   italic text\n•   <u>   →   underlined text\n•   <mark>   →   highlighted text\n•   <small>   →   smaller text"]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Paragraphs and Line Breaks<\/title>\n  <\/head>\n  <body>\n    <h1>My Tech Diary<\/h1>\n\n    <p>Today I learned about paragraphs in HTML.\n       This line is on a new line in the code,\n       but the browser shows it in the same paragraph!<\/p>\n\n    <p>Roses are red,<br>\n       Code is cool,<br>\n       I learn HTML,<br>\n       After school!<\/p>\n\n    <hr>\n\n    <p>This is <b>bold<\/b>, this is <i>italic<\/i>\n       and this is <u>underlined<\/u>.<\/p>\n    <p>I can also <mark>highlight<\/mark> words!<\/p>\n  <\/body>\n<\/html>\n", "points": ["<p> makes a paragraph with space around it", "<br> = new line   (no closing tag)", "<hr> = horizontal line   (no closing tag)", "The browser ignores extra spaces and Enter in your code"], "tip": "Need extra spaces? Type  &nbsp;  - each one adds one space that the browser will NOT remove.", "quiz": [{"question": "Which tag moves text to the next line WITHOUT starting a new paragraph?", "options": ["<p>", "<hr>", "<br>", "<lb>"], "answer": 2, "explain": "<br> means 'break' - it jumps to the next line."}, {"question": "You press Enter 5 times inside a <p> in your code. What does the browser show?", "options": ["5 empty lines", "Nothing changes", "An error", "5 paragraphs"], "answer": 1, "explain": "Browsers ignore Enter in the code. Use <br> instead."}, {"question": "Which tag makes text look highlighted (yellow)?", "options": ["<b>", "<mark>", "<u>", "<light>"], "answer": 1, "explain": "<mark> is like using a highlighter pen."}], "tabs": [["✍  Text Studio", "build_tool", "Turn a poem into HTML, add bold/italic and see it live"], ["🎮  Style Spotter", "build_game", "Spot which tag was used, and count the lines like a browser"]]}, "data": {"START_POEM": "Twinkle twinkle little code\nHow I wonder what you load\nUp above the screen so bright\nLike a pixel in the night\n\nUBverse is the place to be\nCoding, robots, science, free!", "START_HTML": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Text Studio<\/title>\n  <\/head>\n  <body>\n    <h1>My Text Studio<\/h1>\n    <p>Select a word and press a button above to make it\n       <b>bold<\/b>, <i>italic<\/i> or <mark>highlighted<\/mark>.<\/p>\n    <hr>\n    <p>Look:      these     extra      spaces    disappear!<\/p>\n  <\/body>\n<\/html>", "STYLES": {"<b>": "makes text bold (thick).", "<i>": "makes text italic (slanted).", "<u>": "underlines text.", "<mark>": "highlights text like a yellow pen.", "<small>": "makes text smaller."}, "WORDS": ["robots", "pizza", "coding", "rockets", "cricket", "science", "dragons", "space", "chocolate", "games"], "PHRASES": ["Robots are cool", "Pizza is yummy", "I love coding", "Space is huge", "Cricket is fun", "Science rocks", "Dragons can fly", "Mars is red", "Code every day", "Python is easy", "HTML is magic", "Stars are far"]}}, "coding_step4": {"lesson": {"emoji": "🖼", "intro": "A picture is worth a thousand words! Let's learn how to put photos, logos and drawings on your web page.", "sections": [["The  <img>  tag", "<img> is an EMPTY tag (no closing tag). It needs ATTRIBUTES - extra information written inside the opening tag, like  name=\"value\"."], ["Important attributes", "•   src   →   WHERE the picture is (a file name or a web address)\n•   alt   →   text shown if the picture cannot load. It also helps blind people, because screen readers read it out loud!\n•   width  /  height   →   size in pixels\n•   style   →   add a border, round corners and more"], ["Using your own photos", "The easiest way: put the picture in the SAME folder as your .html file and write only its name, like  src=\"mylab.png\".\nA full path like  C:\\Users\\DELL\\Downloads\\photo.png  works only on YOUR computer - if you send the website to a friend, the picture will be missing."]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Adding Images<\/title>\n  <\/head>\n  <body style=\"background-color: #121212; color: white;\">\n    <h1>My Picture Gallery<\/h1>\n\n    <!-- A picture from the internet -->\n    <img src=\"https://picsum.photos/400/250\"\n         alt=\"A random photo\" width=\"400\">\n\n    <!-- A picture with a neon border and round corners -->\n    <img src=\"https://picsum.photos/250/250\"\n         alt=\"Another photo\" width=\"250\"\n         style=\"border: 3px solid #00ffcc; border-radius: 15px;\">\n\n    <!-- Your own photo: keep it in the same folder -->\n    <img src=\"mylab.png\" alt=\"My Tech Lab\" width=\"300\">\n  <\/body>\n<\/html>\n", "points": ["<img> has no closing tag", "src = where the image is", "alt = backup text - always add it!", "Keep your images in the same folder as your HTML file"], "tip": "Did the 3rd picture show only the words 'My Tech Lab'? That is the alt text working, because mylab.png is not there yet!", "quiz": [{"question": "Which attribute tells the browser WHERE the image is?", "options": ["alt", "src", "href", "width"], "answer": 1, "explain": "src means 'source' - where the picture comes from."}, {"question": "When is the alt text shown?", "options": ["Always, under the picture", "When the picture cannot load", "When you click the picture", "Never"], "answer": 1, "explain": "alt is the backup text (and screen readers read it)."}, {"question": "Which <img> is correct?", "options": ["<img src=\"a.png\" alt=\"A\">", "<img src=\"a.png\"><\/img>", "<image src=\"a.png\">", "<img scr=\"a.png\" alt=\"A\">"], "answer": 0, "explain": "img has no closing tag, and it is src not scr."}], "tabs": [["🖼  Image Builder", "build_tool", "Design a picture tag: size, border, round corners, your own photo"], ["🎮  Bug Hunter", "build_game", "Find the mistake in broken image tags before time runs out"]]}, "data": {"BUGS": [["<img scr=\"cat.png\" alt=\"My cat\">", "src is spelled wrong (scr)"], ["<img src=\"cat.png\">", "The alt text is missing"], ["<img src=\"cat.png\" alt=\"My cat\"><\/img>", "<img> has no closing tag"], ["<image src=\"cat.png\" alt=\"My cat\">", "The tag is <img>, not <image>"], ["<img src=\"cat.png\" alt=\"My cat\" width=\"200px\">", "width needs just a number (no px)"], ["<img src=\"C:\\Users\\DELL\\cat.png\" alt=\"My cat\">", "A C:\\ path only works on your own computer"], ["<img src=\"cat.png\" alt=\"My cat\"\n     style=\"border 3px solid red;\">", "A colon ( : ) is missing after border"], ["<img src=\"cat.png alt=\"My cat\">", "A quote ( \" ) is missing after cat.png"], ["<img alt=\"My cat\" width=\"300\">", "There is no src - no picture can show"], ["<img src=\"robot.png\" alt=\"My robot\" width=\"300\">", "Nothing - this one is correct!"], ["<img src=\"logo.png\" alt=\"UBverse logo\"\n     style=\"border-radius: 50%;\">", "Nothing - this one is correct!"]]}}, "coding_step5": {"lesson": {"emoji": "🔗", "intro": "Links connect the whole internet together! Buttons make your page DO things when you click them - just like the 'Start Journey' button on UBverse.", "sections": [["Links with  <a>", "<a> is the 'anchor' tag. The  href  attribute is where the link goes. The text between <a> and <\/a> is what people click."], ["Different kinds of links", "•   A website:   <a href=\"https://www.youtube.com\">YouTube<\/a>\n•   Another page of YOUR site:   <a href=\"coding_step2.html\">Next<\/a>\n•   Open in a new tab:   add   target=\"_blank\"\n•   An email:   <a href=\"mailto:name@example.com\">Email me<\/a>"], ["Buttons with  <button>", "A <button> can run a little JavaScript when it is clicked, using onclick. In the example, the button shows a pop-up with alert()."], ["A link that looks like a button", "Add style to an <a> tag - a background colour, padding and round corners - and it looks exactly like a button!"]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Links and Buttons<\/title>\n  <\/head>\n  <body style=\"background-color: #121212; color: white; font-family: Arial;\">\n    <h1>Links and Buttons<\/h1>\n\n    <p>Visit <a href=\"https://www.youtube.com\" target=\"_blank\"\n       style=\"color: #ffcc00;\">YouTube<\/a> in a new tab.<\/p>\n\n    <button onclick=\"alert('Welcome to UBverse!')\"\n       style=\"padding: 10px 20px; font-size: 18px;\n              background-color: #ff007f; color: white;\n              border: none; border-radius: 8px;\">\n       Click Me!\n    <\/button>\n\n    <br><br>\n\n    <a href=\"https://www.google.com\" target=\"_blank\"\n       style=\"background-color: #00ffcc; color: black;\n              padding: 10px 20px; border-radius: 8px;\n              text-decoration: none; font-weight: bold;\">\n       I am a link that looks like a button\n    <\/a>\n  <\/body>\n<\/html>\n", "points": ["<a href=\"...\"> makes a link", "target=\"_blank\" opens the link in a new tab", "<button> + onclick makes something happen", "You can style a link so it looks like a button"], "tip": "Link your own pages together! The UBverse home page links to coding.html, coding_step2.html and more - that is how one website becomes many pages.", "quiz": [{"question": "Which attribute opens a link in a NEW tab?", "options": ["href=\"new\"", "target=\"_blank\"", "open=\"tab\"", "new=\"yes\""], "answer": 1, "explain": "target=\"_blank\" means \"use a new tab\"."}, {"question": "Which attribute says WHERE a link goes?", "options": ["src", "href", "link", "go"], "answer": 1, "explain": "href = hypertext reference, the address of the link."}, {"question": "What does  onclick=\"alert('Hi')\"  do?", "options": ["Changes the colour", "Shows a pop-up saying Hi", "Opens YouTube", "Nothing"], "answer": 1, "explain": "alert() shows a little pop-up message."}], "tabs": [["🔗  Designer", "build_tool", "Design your own link or button - then really click it!"], ["🎮  Code Builder", "build_game", "Build links and buttons from code pieces"]]}, "data": {"QUICK_LINKS": [["YouTube", "https://www.youtube.com"], ["Google", "https://www.google.com"], ["Wikipedia", "https://www.wikipedia.org"], ["Email", "mailto:ubverse@example.com"], ["My page", "coding_step2.html"]], "BUILD_ROUNDS": [{"title": "A simple link", "lines": false, "hint": "Build:  <a href=\"https://www.youtube.com\">YouTube<\/a>", "pieces": ["<a ", "href=\"https://www.youtube.com\"", ">", "YouTube", "<\/a>"], "extras": ["src=\"https://www.youtube.com\"", "<\/link>"], "why": {"src=\"https://www.youtube.com\"": "Links use href, not src.", "<\/link>": "The closing tag of <a> is <\/a>."}, "done": "Your first link!"}, {"title": "Open in a new tab", "lines": false, "hint": "A Google link that opens in a NEW tab.", "pieces": ["<a ", "href=\"https://www.google.com\" ", "target=\"_blank\"", ">", "Google", "<\/a>"], "extras": ["target=\"new\"", "<\/b>"], "why": {"target=\"new\"": "The magic word is target=\"_blank\".", "<\/b>": "There is no <b> here to close."}, "done": "_blank = a new, empty tab."}, {"title": "A button with a pop-up", "lines": false, "hint": "A button that says 'Click Me' and shows the pop-up 'Hi!'.", "pieces": ["<button ", "onclick=\"alert('Hi!')\"", ">", "Click Me", "<\/button>"], "extras": ["onclick=alert", "<btn>"], "why": {"onclick=alert": "alert needs brackets and quotes: alert('Hi!')", "<btn>": "The tag is spelled  <button>."}, "done": "Click it and a pop-up appears!"}, {"title": "An email link", "lines": false, "hint": "A link that opens the email app.", "pieces": ["<a ", "href=\"mailto:ub@example.com\"", ">", "Email me", "<\/a>"], "extras": ["href=\"email:ub@example.com\""], "why": {"href=\"email:ub@example.com\"": "Email links start with  mailto:"}, "done": "mailto: opens the email app."}, {"title": "A picture that is a link", "lines": false, "hint": "Put an <img> INSIDE an <a> - click the picture to open Step 4!", "pieces": ["<a href=\"coding_step4.html\">", "<img ", "src=\"robot.png\" ", "alt=\"Robot\"", ">", "<\/a>"], "extras": ["<\/img>"], "why": {"<\/img>": "<img> never has a closing tag."}, "done": "Pictures can be links too!"}]}}, "coding_step6": {"lesson": {"emoji": "📋", "intro": "Shopping lists, top-10 lists, steps of a recipe - lists are everywhere! HTML has two main kinds of lists.", "sections": [["Unordered list  <ul>  -  bullets", "Use <ul> when the order does not matter. Every item goes inside an <li> (list item) tag, and shows with a bullet •"], ["Ordered list  <ol>  -  numbers", "Use <ol> when the order DOES matter, like steps. Items are numbered 1, 2, 3 automatically. Change the style with  type:\n•   type=\"1\"  →  1, 2, 3       •   type=\"A\"  →  A, B, C\n•   type=\"a\"  →  a, b, c       •   type=\"I\"  →  I, II, III\nYou can also start from any number:   <ol start=\"5\">"], ["Lists inside lists", "Put a whole new <ul> or <ol> INSIDE an <li> to make a nested list - great for topics and sub-topics."]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Lists in HTML<\/title>\n  <\/head>\n  <body style=\"background-color: #121212; color: white; font-family: Arial;\">\n    <h2>My Favourite Gadgets (Unordered List)<\/h2>\n    <ul>\n      <li>Laptop<\/li>\n      <li>Robot Kit<\/li>\n      <li>Drone<\/li>\n    <\/ul>\n\n    <h2>How to Make a Web Page (Ordered List)<\/h2>\n    <ol>\n      <li>Open Notepad<\/li>\n      <li>Write HTML code<\/li>\n      <li>Save it as page.html<\/li>\n      <li>Open it in a browser<\/li>\n    <\/ol>\n\n    <h2>Nested List<\/h2>\n    <ul>\n      <li>Coding\n        <ul>\n          <li>HTML<\/li>\n          <li>CSS<\/li>\n          <li>Python<\/li>\n        <\/ul>\n      <\/li>\n      <li>Robotics<\/li>\n    <\/ul>\n  <\/body>\n<\/html>\n", "points": ["<ul> = bullets,  <ol> = numbers", "Every item goes inside  <li> ... <\/li>", "type=\"A\" or type=\"I\" changes the numbering", "Lists can go inside other lists"], "tip": "In CSS,  list-style-type: none;  removes the bullets. That is the secret behind navigation bars - you will use it in Topic 2!", "quiz": [{"question": "Which tag is used for EACH item in a list?", "options": ["<ul>", "<ol>", "<li>", "<item>"], "answer": 2, "explain": "<li> means 'list item'."}, {"question": "Which list shows NUMBERS?", "options": ["<ul>", "<ol>", "<nl>", "<numbers>"], "answer": 1, "explain": "<ol> = ordered list = numbers."}, {"question": "What does  <ol type=\"A\">  show?", "options": ["1, 2, 3", "A, B, C", "a, b, c", "•, •, •"], "answer": 1, "explain": "type=\"A\" uses capital letters."}], "tabs": [["📋  List Maker", "build_tool", "Type your items - get a perfect list (even lists inside lists!)"], ["🎮  UL or OL?", "build_game", "Decide fast: bullets or numbers? Spot the list type!"]]}, "data": {"START_ITEMS": "Laptop\nRobot Kit\n- Motors\n- Sensors\nDrone\nCoding books\n- HTML\n- Python", "LIST_TYPES": [["ul", "•  Bullets <ul>"], ["1", "1.  Numbers"], ["A", "A.  Letters"], ["a", "a.  small letters"], ["I", "I.  Roman"]], "ORDERED": ["Steps to make Maggi", "Top 5 batsmen in a match", "Race results: 1st, 2nd, 3rd", "Instructions to build a robot", "My morning routine, in order", "Countdown before a rocket launch", "Ranks in the class test", "Steps to save an HTML file", "Directions to my school", "Levels of a video game"], "UNORDERED": ["Things in my school bag", "Pizza toppings I like", "Gadgets in my tech lab", "Names of my friends", "Animals at the zoo", "Games on my phone", "Planets I want to visit", "Sports I play", "Fruits in the fridge", "My favourite colours"], "TYPE_LOOKS": {"<ol type=\"A\">": ["A.", "B.", "C."], "<ol type=\"a\">": ["a.", "b.", "c."], "<ol type=\"I\">": ["I.", "II.", "III."], "<ol>": ["1.", "2.", "3."], "<ul>": ["•", "•", "•"]}}}, "coding_step7": {"lesson": {"emoji": "📊", "intro": "Tables show information in rows and columns - like a school timetable or a cricket scoreboard. The lesson tables in UBverse are made exactly this way!", "sections": [["The table tags", "•   <table>   →   the whole table\n•   <tr>   →   one table ROW\n•   <th>   →   a heading cell (bold and centred)\n•   <td>   →   a normal data cell"], ["Think in rows", "You build a table ROW by ROW, from top to bottom. Inside each <tr>, write the cells from left to right."], ["Useful attributes", "•   border=\"1\"   →   shows the lines\n•   cellpadding=\"10\"   →   space inside each cell\n•   colspan=\"2\"   →   one cell stretches across 2 columns\n•   rowspan=\"2\"   →   one cell stretches down 2 rows"]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Tables in HTML<\/title>\n  <\/head>\n  <body style=\"background-color: #121212; color: white; font-family: Arial;\">\n    <h1>My School Timetable<\/h1>\n\n    <table border=\"1\" cellpadding=\"10\"\n           style=\"border-collapse: collapse; border-color: #00ffcc;\">\n      <tr style=\"background-color: #ff007f;\">\n        <th>Day<\/th>\n        <th>Period 1<\/th>\n        <th>Period 2<\/th>\n      <\/tr>\n      <tr>\n        <td>Monday<\/td>\n        <td>Maths<\/td>\n        <td>Science<\/td>\n      <\/tr>\n      <tr>\n        <td>Tuesday<\/td>\n        <td>English<\/td>\n        <td>Computer<\/td>\n      <\/tr>\n      <tr>\n        <td>Saturday<\/td>\n        <td colspan=\"2\" style=\"text-align: center;\">Robotics Club!<\/td>\n      <\/tr>\n    <\/table>\n  <\/body>\n<\/html>\n", "points": ["<table> holds everything", "<tr> = row,  <th> = heading cell,  <td> = data cell", "Build tables row by row", "colspan joins cells side by side, rowspan joins them top to bottom"], "tip": "Add  style=\"border-collapse: collapse;\"  to your <table> to turn double borders into one neat line.", "quiz": [{"question": "Which tag creates a new ROW in a table?", "options": ["<td>", "<tr>", "<th>", "<row>"], "answer": 1, "explain": "<tr> means 'table row'."}, {"question": "Which tag makes a bold HEADING cell?", "options": ["<td>", "<th>", "<h1>", "<head>"], "answer": 1, "explain": "<th> = table heading."}, {"question": "What does  colspan=\"3\"  do?", "options": ["Makes 3 tables", "One cell becomes 3 columns wide", "Adds 3 rows", "Colours 3 cells"], "answer": 1, "explain": "colspan stretches a cell across columns."}], "tabs": [["📊  Table Builder", "build_tool", "Choose rows and columns, type in the cells, get the code"], ["🎮  Table Counter", "build_game", "Count rows, cells and tags like a table expert"]]}, "data": {"DEFAULTS": [["Day", "Period 1", "Period 2", "Period 3", "Period 4", "Period 5"], ["Monday", "Maths", "Science", "English", "Art", "Music"], ["Tuesday", "English", "Computer", "Maths", "Games", "Hindi"], ["Wednesday", "Science", "Maths", "Robotics", "English", "Art"], ["Thursday", "Hindi", "English", "Maths", "Science", "Games"], ["Friday", "Computer", "Art", "Science", "Maths", "Music"], ["Saturday", "Robotics", "Robotics", "Games", "Fun", "Fun"]], "WORDS": ["Mon", "Tue", "Wed", "Thu", "Fri", "Maths", "Art", "Run", "Jump", "Red", "Blue", "Cat", "Dog", "10", "20", "Yes", "No", "Mars", "Moon"]}}, "topic2_step1": {"lesson": {"emoji": "🎨", "intro": "If HTML is the skeleton of a web page, CSS is its clothes, colours and style! With CSS you decide how everything LOOKS.", "sections": [["What is CSS?", "CSS stands for Cascading Style Sheets. Think of a house: HTML builds the walls and rooms, CSS paints and decorates them. Colours, fonts, sizes, spacing, borders and layouts - all CSS."], ["How a CSS rule is written", "selector  {  property:  value;  }\nExample:   h1 { color: pink; }\n•   Selector   →   WHICH element to style   (h1)\n•   Property   →   WHAT to change   (color)\n•   Value   →   HOW to change it   (pink)\n•   Every property line ends with a semicolon  ;"], ["3 ways to add CSS", "1.   Inline   →   inside a tag:   <h1 style=\"color: pink;\">\n2.   Internal   →   inside a <style> tag in the <head>\n3.   External   →   in a separate file  style.css, linked with\n       <link rel=\"stylesheet\" href=\"style.css\">"], ["Classes and IDs", "•   class=\"highlight\"  is styled with  .highlight { }  - use it on MANY elements.\n•   id=\"special\"  is styled with  #special { }  - use it on ONE element only."], ["Why 'Cascading'?", "When two rules want to change the same thing, the browser picks a winner: an #id beats a .class, and a .class beats a plain tag. If they are equal, the rule written LAST wins. Try it in the CSS Playground!"]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>What is CSS<\/title>\n    <style>\n      body {\n        background-color: #121212;\n        font-family: Arial;\n      }\n      h1 {\n        color: #ff007f;\n        text-align: center;\n      }\n      p {\n        color: white;\n        font-size: 18px;\n      }\n      .highlight {\n        color: #ffcc00;\n      }\n      #special {\n        border: 2px solid #00ffcc;\n        padding: 10px;\n      }\n    <\/style>\n  <\/head>\n  <body>\n    <h1>CSS Makes Pages Beautiful<\/h1>\n    <p>This paragraph is styled by internal CSS.<\/p>\n    <p class=\"highlight\">This one uses a class.<\/p>\n    <p id=\"special\">This one uses an id.<\/p>\n    <p style=\"color: #00ffcc;\">This one uses inline CSS.<\/p>\n  <\/body>\n<\/html>\n", "points": ["CSS = Cascading Style Sheets", "selector { property: value; }", "Inline, Internal and External CSS", ".class for many elements,  #id for one element"], "tip": "Internal CSS keeps your HTML clean. Instead of writing style=\"...\" on 100 paragraphs, write ONE rule for p { } and every paragraph changes!", "quiz": [{"question": "In   h1 { color: red; }   what is 'color'?", "options": ["The selector", "The property", "The value", "A tag"], "answer": 1, "explain": "h1 = selector, color = property, red = value."}, {"question": "Which selector styles  <p class=\"note\"> ?", "options": ["#note", ".note", "note", "<note>"], "answer": 1, "explain": "Classes use a dot: .note"}, {"question": "Which rule WINS for the same paragraph?", "options": ["p { color: red; }", ".big { color: blue; }", "#star { color: gold; }", "They all tie"], "answer": 2, "explain": "#id beats .class, and .class beats a tag."}], "tabs": [["🎨  CSS Playground", "build_tool", "Write CSS rules with clicks and watch the page change - see who WINS!"], ["🎮  Name That Part", "build_game", "Selector, property or value? Class or id? Be quick!"]]}, "data": {"ELEMENTS": [["h1", "", "", "UBverse"], ["p", "", "", "This is a normal paragraph."], ["p", "highlight", "", "This paragraph has  class=\"highlight\"."], ["p", "", "special", "This paragraph has  id=\"special\"."]], "SELECTORS": ["body", "h1", "p", ".highlight", "#special"], "PROPERTIES": ["color", "background-color", "font-size", "text-align", "font-weight", "font-style", "border"], "INHERITED": ["color", "font-size", "text-align", "font-weight", "font-style"], "START_RULES": [["h1", {"color": "#ff007f", "text-align": "center"}], ["p", {"font-size": "18px"}], [".highlight", {"color": "#00b0ff"}]], "GAME_RULES": [["h1", "color", "red"], ["p", "font-size", "20px"], ["body", "background-color", "#121212"], [".box", "border", "2px solid cyan"], ["#logo", "padding", "10px"], ["nav a", "text-decoration", "none"], [".card", "margin", "0"], ["li", "list-style-type", "square"], ["h2", "text-align", "center"], ["#title", "font-weight", "bold"]], "WAYS": [["<p style=\"color: red;\">Hello<\/p>", "Inline CSS"], ["<style>\n  p { color: red; }\n<\/style>", "Internal CSS"], ["<link rel=\"stylesheet\" href=\"style.css\">", "External CSS"]]}}, "topic2_step2": {"lesson": {"emoji": "🌈", "intro": "Colours give your website its mood. UBverse uses neon pink, cyan and yellow on a dark background - let's learn how colours work on the web!", "sections": [["4 ways to write a colour", "•   Name:   red,  gold,  hotpink,  skyblue\n•   HEX:   #ff007f   (the UBverse pink!)\n•   RGB:   rgb(0, 255, 204)   →   Red, Green, Blue from 0 to 255\n•   RGBA:   rgba(0, 0, 0, 0.5)   →   the last number is see-through-ness (0 to 1)"], ["HEX codes explained", "A HEX code is  #RRGGBB  - two digits each for Red, Green and Blue. 00 means none, ff means full.\n#ff0000 = red    •    #00ff00 = green    •    #0000ff = blue\n#ffffff = white    •    #000000 = black"], ["color  vs  background-color", "color  changes the colour of the TEXT.  background-color  changes the colour BEHIND it. A gradient blends colours:\nbackground: linear-gradient(to right, pink, yellow);"], ["What is a  <div>?", "<div> is an empty box (a 'division'). It groups things together so you can style them. In the example, every coloured box is a <div>."]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Colors and Backgrounds<\/title>\n    <style>\n      body {\n        background-color: #121212;\n        font-family: Arial;\n        color: white;\n      }\n      .box {\n        padding: 20px;\n        margin: 15px;\n        border-radius: 12px;\n        font-size: 20px;\n      }\n      .named { background-color: hotpink; }\n      .hex   { background-color: #00ffcc; color: black; }\n      .rgb   { background-color: rgb(255, 204, 0); color: black; }\n      .see   { background-color: rgba(255, 0, 127, 0.4); }\n      .rainbow {\n        background: linear-gradient(to right, #ff007f, #ffcc00, #00ffcc);\n        color: black;\n        font-weight: bold;\n      }\n    <\/style>\n  <\/head>\n  <body>\n    <h1>Colour Lab<\/h1>\n    <div class=\"box named\">Colour name: hotpink<\/div>\n    <div class=\"box hex\">HEX code: #00ffcc<\/div>\n    <div class=\"box rgb\">RGB: rgb(255, 204, 0)<\/div>\n    <div class=\"box see\">RGBA: see-through pink<\/div>\n    <div class=\"box rainbow\">Gradient: pink to yellow to cyan<\/div>\n  <\/body>\n<\/html>\n", "points": ["Colours can be names, HEX, RGB or RGBA", "#RRGGBB - 00 is none, ff is full", "color = text,  background-color = behind the text", "linear-gradient() blends colours together"], "tip": "In the Colour Lab tab, move the Red, Green and Blue sliders and watch the HEX code change - that is how screens mix colours!", "quiz": [{"question": "What colour is  #000000 ?", "options": ["White", "Black", "Red", "Cyan"], "answer": 1, "explain": "No red, no green, no blue = black."}, {"question": "What colour is  rgb(255, 0, 0) ?", "options": ["Red", "Green", "Blue", "Yellow"], "answer": 0, "explain": "Full red, no green, no blue."}, {"question": "Which property changes the colour of the TEXT?", "options": ["background-color", "color", "text-colour", "font-color"], "answer": 1, "explain": "color is for text. (Spelled the American way!)"}], "tabs": [["🌈  Colour Lab", "build_tool", "Mix any colour with sliders, save a palette, make gradients"], ["🎮  Colour Guesser", "build_game", "Match HEX codes to colours - train your colour eyes!"]]}, "data": {"NAMED": ["hotpink", "gold", "skyblue", "tomato", "limegreen", "orchid", "orange", "white", "black"], "MIXES": [[[255, 0, 0], "Red"], [[0, 255, 0], "Green"], [[0, 0, 255], "Blue"], [[255, 255, 0], "Yellow"], [[0, 255, 255], "Cyan"], [[255, 0, 255], "Magenta"], [[0, 0, 0], "Black"], [[255, 255, 255], "White"]]}}, "topic2_step3": {"lesson": {"emoji": "🔤", "intro": "Fonts give your website a personality - serious, fun, techy or fancy. In this app you will even make GLOWING neon text!", "sections": [["Choosing a font", "font-family: Arial, sans-serif;\nWrite a back-up font after a comma - if the first one is not on the computer, the browser uses the next one. Safe fonts: Arial, Verdana, Georgia, \"Courier New\", \"Comic Sans MS\"."], ["Text styling properties", "•   font-size: 24px;   →   size\n•   font-weight: bold;   →   thickness\n•   font-style: italic;   →   slanted\n•   text-align: center;   →   left / center / right\n•   letter-spacing: 3px;   →   space between letters\n•   text-transform: uppercase;   →   ALL CAPITALS\n•   text-decoration: underline;   →   a line under the text"], ["Neon glow with  text-shadow", "text-shadow: 0 0 10px #ff007f;\nThe numbers mean: move right, move down, blur. With 0 0 and a big blur, the shadow goes all around the text - a neon glow! Add two shadows (separated by a comma) for an even stronger glow."]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Fonts and Text Styling<\/title>\n    <style>\n      body {\n        background-color: #121212;\n        color: white;\n        font-family: Arial, sans-serif;\n        text-align: center;\n      }\n      .neon {\n        font-size: 56px;\n        color: #ff007f;\n        text-shadow: 0 0 10px #ff007f, 0 0 25px #ff007f;\n      }\n      .spaced {\n        letter-spacing: 8px;\n        text-transform: uppercase;\n        color: #00ffcc;\n      }\n      .fancy {\n        font-family: Georgia, serif;\n        font-style: italic;\n        font-size: 26px;\n        color: #ffcc00;\n      }\n    <\/style>\n  <\/head>\n  <body>\n    <h1 class=\"neon\">UBVERSE<\/h1>\n    <p class=\"spaced\">science tech fun<\/p>\n    <p class=\"fancy\">Fonts give your website a personality!<\/p>\n  <\/body>\n<\/html>\n", "points": ["font-family picks the font (add a back-up!)", "font-size, font-weight and font-style change the look", "letter-spacing and text-transform are great for titles", "text-shadow with a big blur = neon glow"], "tip": "Font names with spaces need quotes:  \"Courier New\".  Names without spaces, like Arial, do not.", "quiz": [{"question": "Which property can make text GLOW?", "options": ["font-glow", "text-shadow", "text-light", "font-weight"], "answer": 1, "explain": "text-shadow with 0 0 and a blur glows."}, {"question": "Which property makes ALL LETTERS CAPITAL?", "options": ["font-size", "text-transform", "font-caps", "letter-spacing"], "answer": 1, "explain": "text-transform: uppercase;"}, {"question": "Why write  font-family: Arial, sans-serif; ?", "options": ["To use two fonts at once", "sans-serif is a back-up if Arial is missing", "It makes text bigger", "It is a mistake"], "answer": 1, "explain": "The browser uses the first font it can find."}], "tabs": [["🔤  Text Styler", "build_tool", "Style any text: fonts, size, spacing, CAPITALS and NEON GLOW"], ["🎮  Font Detective", "build_game", "Guess the font and the CSS property from how text looks"]]}, "data": {"FONTS": ["Arial", "Georgia", "Courier New", "Comic Sans MS", "Impact", "Verdana", "Times New Roman", "Trebuchet MS"], "BACKUP": {"Georgia": "serif", "Times New Roman": "serif", "Courier New": "monospace", "Comic Sans MS": "cursive"}, "SAMPLES": ["Robots rule!", "Hello UBverse", "Code is cool", "Space trip", "Super scientist"], "PROPERTY_LOOKS": [["font-weight: bold;", {"bold": true}], ["font-style: italic;", {"italic": true}], ["text-transform: uppercase;", {"upper": true}], ["text-decoration: underline;", {"underline": true}], ["letter-spacing: 12px;", {"spacing": 12}], ["text-shadow: 0 0 12px #ff007f;", {"glow": 12}]]}}, "topic2_step4": {"lesson": {"emoji": "🌙", "intro": "UBverse is a DARK website - dark background, bright neon colours. Let's learn the secrets of a great dark theme, and build a switch between dark and light!", "sections": [["Why dark mode?", "•   It is easier on the eyes at night.\n•   It saves battery on many phone screens.\n•   Neon colours look AWESOME on a dark background!"], ["Rules for a good dark theme", "•   Use very dark grey (#121212) instead of pure black - it is softer.\n•   Use light text (white or light grey).\n•   Make cards a little lighter (#1e1e2f) so they stand out.\n•   Use bright neon colours only for important things."], ["CSS variables", "Save your colours in VARIABLES once, then use them everywhere:\n:root { --bg: #121212; }      and then      background-color: var(--bg);\nChange the variable in one place and the WHOLE website changes."], ["Contrast - can people read it?", "Contrast means how different the text colour is from the background. Web designers want at least  4.5 : 1.  White on #121212 is about 18 : 1 - super easy to read. Grey on dark grey might be only 2 : 1 - hard to read!"]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Dark Mode Theme<\/title>\n    <style>\n      :root {\n        --bg: #121212;\n        --card: #1e1e2f;\n        --text: #ffffff;\n        --accent: #00ffcc;\n      }\n      body.light {\n        --bg: #f2f2f2;\n        --card: #ffffff;\n        --text: #121212;\n        --accent: #ff007f;\n      }\n      body {\n        background-color: var(--bg);\n        color: var(--text);\n        font-family: Arial, sans-serif;\n        padding: 30px;\n        transition: 0.4s;\n      }\n      .card {\n        background-color: var(--card);\n        border: 2px solid var(--accent);\n        border-radius: 12px;\n        padding: 20px;\n        max-width: 420px;\n      }\n      button {\n        background-color: var(--accent);\n        border: none;\n        padding: 10px 20px;\n        font-size: 16px;\n        border-radius: 8px;\n        cursor: pointer;\n      }\n    <\/style>\n  <\/head>\n  <body>\n    <div class=\"card\">\n      <h2>UBverse Theme Switcher<\/h2>\n      <p>Click the button to switch between dark and light mode!<\/p>\n      <button onclick=\"document.body.classList.toggle('light')\">\n        Switch Theme\n      <\/button>\n    <\/div>\n  <\/body>\n<\/html>\n", "points": ["Use #121212 instead of pure black", "Light text, slightly lighter cards, neon for important things", "CSS variables:  --name  to save,  var(--name)  to use", "Contrast of 4.5 : 1 or more = easy to read"], "tip": "Try this: change  --accent: #00ffcc;  to  --accent: #ffcc00;  in the code above and look at the preview. The whole theme changes in one go!", "quiz": [{"question": "Why do dark themes use #121212 instead of pure black?", "options": ["It is cheaper", "It is softer on the eyes", "Browsers cannot show black", "It loads faster"], "answer": 1, "explain": "Very dark grey is gentler than pure black."}, {"question": "How do you USE a CSS variable called --bg ?", "options": ["bg()", "var(--bg)", "$bg", "--bg()"], "answer": 1, "explain": "var(--bg) reads the variable."}, {"question": "Which contrast is EASIEST to read?", "options": ["2 : 1", "3 : 1", "4 : 1", "15 : 1"], "answer": 3, "explain": "Bigger contrast = easier to read."}], "tabs": [["🌙  Theme Designer", "build_tool", "Design dark AND light themes, check contrast, flip the switch"], ["🎮  Readable or Not?", "build_game", "Can people read it? Train your designer eyes"]]}, "data": {"KEYS": [["bg", "Background"], ["card", "Card"], ["text", "Text"], ["accent", "Accent (neon)"]], "PALETTES": {"bg": ["#121212", "#0d1117", "#1a1a2e", "#000000", "#f2f2f2", "#ffffff", "#fff8e1"], "card": ["#1e1e2f", "#161b22", "#2a2a42", "#222222", "#ffffff", "#e8eaf6"], "text": ["#ffffff", "#e0e0e0", "#9a9ab0", "#555555", "#121212", "#000000"], "accent": ["#00ffcc", "#ff007f", "#ffcc00", "#7c4dff", "#00b0ff", "#00e676"]}, "PRESETS": {"UBverse Neon": [{"bg": "#121212", "card": "#1e1e2f", "text": "#ffffff", "accent": "#00ffcc"}, {"bg": "#f2f2f2", "card": "#ffffff", "text": "#121212", "accent": "#ff007f"}], "Ocean": [{"bg": "#0b1d2e", "card": "#12324f", "text": "#e3f2fd", "accent": "#00b0ff"}, {"bg": "#e3f2fd", "card": "#ffffff", "text": "#0b1d2e", "accent": "#0277bd"}], "Forest": [{"bg": "#0f1f14", "card": "#1b3323", "text": "#e8f5e9", "accent": "#00e676"}, {"bg": "#f1f8e9", "card": "#ffffff", "text": "#1b3323", "accent": "#2e7d32"}], "Sunset": [{"bg": "#1f0f1a", "card": "#3a1a2c", "text": "#fff3e0", "accent": "#ff9100"}, {"bg": "#fff3e0", "card": "#ffffff", "text": "#3a1a2c", "accent": "#e65100"}], "Hacker": [{"bg": "#000000", "card": "#0a140a", "text": "#00ff41", "accent": "#00ff41"}, {"bg": "#e8ffe8", "card": "#ffffff", "text": "#003b00", "accent": "#008f11"}]}}}, "topic2_step5": {"lesson": {"emoji": "🧭", "intro": "The navigation bar is the menu at the top of a website - Home, Videos, About... just like the top bar of this UBverse app! Let's build a neon one that glows when you point at it.", "sections": [["Building it step by step", "1.   Make a list of links with <ul> and <li>.\n2.   Remove the bullets:   list-style-type: none;\n3.   Put all items in ONE row:   display: flex;\n4.   Style the links: colour, padding, no underline.\n5.   Add a hover effect with   a:hover"], ["Hover effects", ":hover is a special selector - its style is used only while the mouse is ON the element.  transition: 0.3s;  makes the change smooth instead of sudden."], ["A menu that stays on top", "position: sticky;   top: 0;\nThese two lines keep the menu at the top of the screen even when you scroll down the page."]], "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Stylish Navigation Bar<\/title>\n    <style>\n      body {\n        margin: 0;\n        background-color: #121212;\n        color: white;\n        font-family: Arial, sans-serif;\n      }\n      nav {\n        background-color: #1e1e2f;\n        border-bottom: 3px solid #ff007f;\n        position: sticky;\n        top: 0;\n      }\n      nav ul {\n        list-style-type: none;\n        margin: 0;\n        padding: 0;\n        display: flex;\n      }\n      nav a {\n        display: block;\n        color: #00ffcc;\n        padding: 16px 20px;\n        text-decoration: none;\n        transition: 0.3s;\n      }\n      nav a:hover {\n        background-color: #ff007f;\n        color: white;\n      }\n      .content {\n        padding: 30px;\n        height: 1200px;\n      }\n    <\/style>\n  <\/head>\n  <body>\n    <nav>\n      <ul>\n        <li><a href=\"#\">Home<\/a><\/li>\n        <li><a href=\"#\">Coding<\/a><\/li>\n        <li><a href=\"#\">Robotics<\/a><\/li>\n        <li><a href=\"#\">YouTube<\/a><\/li>\n      <\/ul>\n    <\/nav>\n    <div class=\"content\">\n      <h1>Welcome to UBverse<\/h1>\n      <p>Point at the menu with your mouse.<\/p>\n      <p>Now scroll down - the menu stays on top!<\/p>\n    <\/div>\n  <\/body>\n<\/html>\n", "points": ["A navbar is just a  <ul>  of links inside  <nav>", "list-style-type: none;  removes the bullets", "display: flex;  puts the items in one row", "a:hover  +  transition  =  smooth glowing effect"], "tip": "Add  justify-content: center;  to  nav ul  to put the whole menu in the middle of the page.", "quiz": [{"question": "Which CSS line removes the bullets from a list?", "options": ["display: flex;", "list-style-type: none;", "text-decoration: none;", "bullets: off;"], "answer": 1, "explain": "list-style-type: none; hides the bullets."}, {"question": "Which CSS line puts the menu items in ONE row?", "options": ["display: flex;", "position: sticky;", "row: one;", "float: up;"], "answer": 0, "explain": "display: flex; lines the items up side by side."}, {"question": "When does  a:hover { }  work?", "options": ["Always", "When the mouse is on the link", "When the page loads", "Never"], "answer": 1, "explain": ":hover = while the mouse is over it."}], "tabs": [["🧭  Navbar Builder", "build_tool", "Design your own website menu - with real hover effects"], ["🎮  Fix the Navbar", "build_game", "A broken menu needs YOUR CSS to fix it, one problem at a time"]]}, "data": {"FIXES": [["The menu has ugly bullets ( • ) in front of the links!", "bullets", "list-style-type: none;", ["display: flex;", "text-decoration: none;", "bullets: hide;"], "list-style-type: none; removes bullets from a list."], ["The links are stacked on top of each other. Put them in ONE row!", "stacked", "display: flex;", ["display: row;", "position: sticky;", "text-align: center;"], "display: flex; lines up the items side by side."], ["The links have lines under them. Remove the underlines!", "underline", "text-decoration: none;", ["list-style-type: none;", "underline: off;", "font-weight: bold;"], "text-decoration: none; removes the underline from links."], ["The bar needs a dark background colour.", "plain", "background-color: #1e1e2f;", ["color: #1e1e2f;", "border: #1e1e2f;", "dark-mode: on;"], "background-color changes the colour BEHIND things."], ["Blue links are hard to see on dark. Make them neon cyan!", "blue", "color: #00ffcc;", ["background-color: #00ffcc;", "link-color: #00ffcc;", "glow: #00ffcc;"], "color changes the colour of the TEXT."], ["Last one! Make a link glow pink when the mouse is on it.", "hover", "a:hover { background-color: #ff007f; }", ["a:click { background-color: #ff007f; }", "a:mouse { background-color: #ff007f; }", "a:glow { background-color: #ff007f; }"], ":hover works while the mouse is over the link. Try it on the preview!"]], "ALIGN": {"left": "flex-start", "center": "center", "right": "flex-end"}}}}};</script>
+<script>
+{
+// =============================================================
+//  UBverse - 12 apps in one page.  Data comes from the Python apps.
+// =============================================================
+const D = window.UB_DATA;
+const STEPS = [];
+D.topics.forEach(t => t.steps.forEach(([pid, name], i) => STEPS.push([pid, t.number, i + 1, name])));
+const INFO = Object.fromEntries(STEPS.map(s => [s[0], s]));
+const slugOf = pid => (INFO[pid][1] === 1 ? "html-" : "css-") + INFO[pid][2];
+const FROM_SLUG = Object.fromEntries(STEPS.map(s => [slugOf(s[0]), s[0]]));
+
+// ---------- small helpers ----------
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === false || v == null) continue;
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k === "html") e.innerHTML = v;
+    else if (k === "style" && typeof v === "object") { for (const [sk, sv] of Object.entries(v)) { if (sk.startsWith("--")) e.style.setProperty(sk, sv); else e.style[sk] = sv; } }
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    e.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return e;
+}
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sample = (a, n) => shuffle(a).slice(0, n);
+const debounce = (fn, ms) => { let t; return (...x) => { clearTimeout(t); t = setTimeout(() => fn(...x), ms); }; };
+const clean = s => String(s).replace(/\s+/g, " ").trim();
+const indent = (text, n) => text.split("\n").map(l => " ".repeat(n) + l).join("\n");
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+// ---------- saving progress (only on this tablet) ----------
+const store = (() => {
+  let s = { done: [], best: {} };
+  try { s = Object.assign(s, JSON.parse(localStorage.getItem("ubverse") || "{}")); } catch (e) {}
+  return s;
+})();
+function save() { try { localStorage.setItem("ubverse", JSON.stringify(store)); } catch (e) {} }
+const isDone = pid => store.done.includes(pid);
+function setDone(pid, value) {
+  const before = STEPS.filter(s => isDone(s[0])).length;
+  store.done = store.done.filter(p => p !== pid);
+  if (value) store.done.push(pid);
+  save();
+  refreshProgress();
+  const after = STEPS.filter(s => isDone(s[0])).length;
+  if (after === STEPS.length && after > before) toast("🏆 Amazing! You finished ALL 12 UBverse lessons - you are a UBverse Champion!");
+}
+const getBest = id => store.best[id] || 0;
+function record(id, score) {
+  if (score > getBest(id)) { store.best[id] = score; save(); return [score, true]; }
+  return [getBest(id), false];
+}
+function statusHTML(pid) { return isDone(pid) ? '<span class="st" style="color:var(--green)">✅ Done</span>' : '<span class="st" style="color:var(--grey)">○ Not yet</span>'; }
+function refreshProgress() {
+  const n = STEPS.filter(s => isDone(s[0])).length;
+  document.getElementById("progText").textContent = `Progress ${n}/${STEPS.length}`;
+  document.getElementById("progBar").style.width = (100 * n / STEPS.length) + "%";
+  document.querySelectorAll("[data-status]").forEach(c => { c.innerHTML = statusHTML(c.dataset.status); });
+  document.querySelectorAll("[data-donebtn]").forEach(b => drawDoneBtn(b, b.dataset.donebtn));
+}
+function drawDoneBtn(b, pid) {
+  const on = isDone(pid);
+  b.textContent = on ? "✅ Completed" : "☐ Mark complete";
+  b.className = "btn small " + (on ? "green" : "dark");
+}
+
+// ---------- colours ----------
+const NEON = ["#ff007f", "#00ffcc", "#ffcc00", "#7c4dff", "#00b0ff", "#00e676", "#ff5252", "#ffffff", "#121212", "#1e1e2f"];
+const h2r = c => { c = c.replace("#", ""); if (c.length === 3) c = [...c].map(x => x + x).join(""); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); };
+const r2h = (r, g, b) => "#" + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+const mix = (a, b, t) => { const x = h2r(a), y = h2r(b); return r2h(...x.map((v, i) => v + (y[i] - v) * t)); };
+const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; const [r, g, b] = h2r(c); return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const textOn = c => lum(c) > 0.35 ? "#121212" : "#ffffff";
+const nameCtx = document.createElement("canvas").getContext("2d");
+const nameToHex = name => { nameCtx.fillStyle = "#000000"; nameCtx.fillStyle = name; return nameCtx.fillStyle; };
+
+// ---------- code colouring (like VS Code) ----------
+function highlight(code, cssOnly = false, mark = null) {
+  const cls = new Array(code.length).fill("");
+  const paint = (c, s, e) => { for (let i = s; i < e; i++) cls[i] = c; };
+  let blocks = [];
+  if (cssOnly) blocks = [[code, 0]];
+  else {
+    for (const m of code.matchAll(/<\/?[A-Za-z!][A-Za-z0-9-]*|\/?>/g)) paint("t", m.index, m.index + m[0].length);
+    for (const m of code.matchAll(/(?<=\s)[A-Za-z-]+(?==)/g)) paint("a", m.index, m.index + m[0].length);
+    for (const m of code.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) blocks.push([m[1], m.index + m[0].length - 8 - m[1].length]);
+  }
+  for (const [css, base] of blocks) {
+    for (const r of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+      const sel = r[1], lead = sel.length - sel.trimStart().length, trail = sel.length - sel.trimEnd().length;
+      if (sel.trim()) paint("sel", base + r.index + lead, base + r.index + sel.length - trail);
+      const body = r[2], start = base + r.index + sel.length + 1;
+      for (const p of body.matchAll(/(-*[A-Za-z][A-Za-z-]*)\s*:/g)) paint("p", start + p.index, start + p.index + p[1].length);
+      for (const v of body.matchAll(/:\s*([^;{}]+);/g)) { const s = start + v.index + v[0].indexOf(v[1]); paint("v", s, s + v[1].length); }
+    }
+  }
+  for (const m of code.matchAll(/"[^"\n]*"|'[^'\n]*'/g)) paint("s", m.index, m.index + m[0].length);
+  for (const m of code.matchAll(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g)) paint("c", m.index, m.index + m[0].length);
+  const marked = i => mark && i >= mark[0] && i < mark[1];
+  let out = "", i = 0;
+  while (i < code.length) {
+    let j = i; while (j < code.length && cls[j] === cls[i] && marked(j) === marked(i)) j++;
+    const text = esc(code.slice(i, j)), names = [cls[i] ? "c-" + cls[i] : "", marked(i) ? "m" : ""].filter(Boolean).join(" ");
+    out += names ? `<span class="${names}">${text}</span>` : text;
+    i = j;
+  }
+  return out;
+}
+
+// ---------- the HTML doctor ----------
+const VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
+const KNOWN = new Set(`html head title body h1 h2 h3 h4 h5 h6 p br hr b strong i em u mark small img a button ul ol li table tr th td thead tbody tfoot caption div span nav header footer section article main aside style script link meta form input label textarea select option iframe video audio source code pre sup sub blockquote q abbr figure figcaption canvas svg center font`.split(/\s+/));
+const HINTS = { bold: "b", italic: "i", image: "img", titel: "title", para: "p", heading: "h1", picture1: "img", bodyy: "body", htm: "html", btn: "button", txt: "p", bb: "b" };
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...new Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function guessTag(tag) {
+  if (HINTS[tag]) return HINTS[tag];
+  let best = null, score = 3;
+  for (const k of KNOWN) { const s = lev(tag, k); if (s < score && k[0] === tag[0]) { best = k; score = s; } }
+  return best;
+}
+function checkHtml(src) {
+  const problems = [], stack = [], seen = new Set();
+  let s = src.replace(/<!--[\s\S]*?-->/g, m => m.replace(/[^\n]/g, " "));
+  s = s.replace(/(<(style|script)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi, (m, a, t, b, c) => a + b.replace(/[^\n]/g, " ") + c);
+  const lineAt = i => s.slice(0, i).split("\n").length;
+  for (const m of s.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:\s[^>]*?)?)(\/?)>/g)) {
+    const closing = m[1] === "/", tag = m[2].toLowerCase(), attrs = m[3] || "", line = lineAt(m.index);
+    if (!closing) {
+      seen.add(tag);
+      if (!KNOWN.has(tag)) { const g = guessTag(tag); problems.push(`Line ${line}: <${tag}> is not a real HTML tag.${g ? ` Did you mean <${g}>?` : ""}`); }
+      if (tag === "img") {
+        if (!/\bsrc\s*=/i.test(attrs)) problems.push(`Line ${line}: <img> has no src, so no picture can show.`);
+        if (!/\balt\s*=/i.test(attrs)) problems.push(`Line ${line}: <img> has no alt text. Add alt="...".`);
+      }
+      if (tag === "a" && !/\bhref\s*=/i.test(attrs)) problems.push(`Line ${line}: <a> has no href, so the link goes nowhere.`);
+      if (!VOID.has(tag) && !m[4]) stack.push([tag, line]);
+    } else {
+      if (VOID.has(tag)) { problems.push(`Line ${line}: </${tag}> is not needed - <${tag}> has no closing tag.`); continue; }
+      if (!stack.some(x => x[0] === tag)) { problems.push(`Line ${line}: </${tag}> closes a tag that was never opened.`); continue; }
+      while (stack.length) {
+        const [top, topLine] = stack.pop();
+        if (top === tag) break;
+        problems.push(`Line ${line}: </${tag}> came before </${top}>. Close <${top}> (opened on line ${topLine}) first - inner tags close first!`);
+      }
+    }
+  }
+  for (const [tag, line] of stack) problems.push(`Line ${line}: <${tag}> is never closed. Add </${tag}>.`);
+  const start = src.trimStart().toLowerCase();
+  if (start.includes("<html") || start.includes("<body")) {
+    if (!start.startsWith("<!doctype html>")) problems.unshift("Add <!DOCTYPE html> as the very first line.");
+    for (const need of ["html", "head", "title", "body"]) if (!seen.has(need)) problems.push(`There is no <${need}> tag.`);
+  }
+  return problems;
+}
+
+// ---------- the pretend browser (a real mini web page) ----------
+const FILES = {};      // your own pictures: file name -> picture
+function sampleImage(w, h) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset=".6" stop-color="#ff7eb3"/><stop offset="1" stop-color="#ffcc80"/></linearGradient></defs><rect width="400" height="250" fill="url(#s)"/><circle cx="290" cy="80" r="34" fill="#fff3b0"/><path d="M0 250 L120 120 L200 200 L270 140 L400 250 Z" fill="#2e1a47"/><path d="M0 250 L90 170 L170 250 Z" fill="#1b0f2e"/><path d="M180 250 L300 160 L400 230 L400 250 Z" fill="#3d2160"/></svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+const INJECT = `<script>(function(){function t(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#1e1e2f;color:#fff;border:2px solid #00ffcc;border-radius:12px;padding:10px 16px;font:bold 15px Arial,sans-serif;z-index:99999;max-width:90%;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)';(document.body||document.documentElement).appendChild(d);setTimeout(function(){d.remove()},2600)}window.alert=function(m){t('💬 '+m)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a){e.preventDefault();t('🔗 This link would open:  '+a.getAttribute('href'))}},true)})();<\/script>`;
+function prep(html) {
+  let out = html.replace(/https:\/\/picsum\.photos\/(\d+)\/(\d+)/g, (m, w, h) => sampleImage(w, h));
+  for (const [name, url] of Object.entries(FILES)) out = out.split(`src="${name}"`).join(`src="${url}"`);
+  const head = /<head[^>]*>/i.exec(out) || /<html[^>]*>/i.exec(out);
+  return head ? out.slice(0, head.index + head[0].length) + INJECT + out.slice(head.index + head[0].length) : INJECT + out;
+}
+function browser(address = "my-page.html", height = 320, fit = true) {
+  const title = el("span", { class: "tabt" }, "New Tab");
+  const frame = el("iframe", { title: "Live preview of your page" });
+  frame.style.height = height + "px";
+  frame.addEventListener("load", () => {
+    if (!fit) return;
+    try { const b = frame.contentDocument.body; const h = b ? b.scrollHeight + 24 : height; frame.style.height = Math.max(160, Math.min(560, h)) + "px"; } catch (e) {}
+  });
+  const wrap = el("div", { class: "browser" }, el("div", { class: "tabs-row" }, title), el("div", { class: "addr" }, "←  →  ⟳     " + address), frame);
+  return { el: wrap, show(html) { const m = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html); title.textContent = (m && m[1].trim()) || "Untitled"; frame.srcdoc = prep(html); } };
+}
+
+// ---------- buttons, choices, colours, sliders, typing boxes ----------
+function btn(text, onclick, cls = "") { return el("button", { type: "button", class: "btn " + cls, onclick }, text); }
+function rowOf(label, control) { return el("div", { class: "row" }, el("span", { class: "lab" }, label), control); }
+function chips(options, value, onChange, o = {}) {
+  const opts = options.map(x => Array.isArray(x) ? x : [x, x]);
+  let cur = value != null ? value : opts[0][0];
+  const box = el("div", { class: "chips", role: "group" });
+  if (o.color) box.style.setProperty("--on", o.color);
+  const btns = opts.map(([v, t]) => { const b = el("button", { type: "button", class: "chip" + (o.mono ? " mono" : ""), onclick: () => api.set(v) }, t); b.dataset.v = v; box.append(b); return b; });
+  const draw = () => btns.forEach(b => { const on = b.dataset.v === String(cur); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const api = { el: box, get value() { return cur; }, set(v, notify = true) { cur = v; draw(); if (notify && onChange) onChange(v); } };
+  draw(); return api;
+}
+function swatches(colors, value, onChange) {
+  let list = [...new Set((colors || NEON).map(c => c.toLowerCase()))];
+  let cur = (value || list[0]).toLowerCase();
+  if (!list.includes(cur)) list.push(cur);
+  const row = el("div", { class: "swrow" });
+  const picker = el("input", { type: "color", value: cur, "aria-label": "Pick any colour" });
+  picker.addEventListener("input", () => api.set(picker.value, true, false));
+  picker.addEventListener("change", () => api.set(picker.value, true, true));
+  const code = el("code", { class: "hex" });
+  const box = el("div", { class: "swatches" }, row, el("label", { class: "more" }, "🎨 More", picker), code);
+  const draw = () => {
+    row.innerHTML = "";
+    list.forEach(c => row.append(el("button", { type: "button", class: "sw" + (c === cur ? " on" : ""), style: { background: c }, "aria-label": "Colour " + c, title: c, onclick: () => api.set(c) })));
+    code.textContent = cur; picker.value = cur;
+  };
+  const api = { el: box, get value() { return cur; }, set(c, notify = true, add = true) {
+    c = r2h(...h2r(c));
+    if (add && !list.includes(c)) { list.push(c); if (list.length > 14) list.shift(); }
+    cur = c; draw(); if (notify && onChange) onChange(c);
+  } };
+  draw(); return api;
+}
+function slider(label, min, max, value, onChange, unit = "") {
+  const out = el("output", {}, value + unit);
+  const input = el("input", { type: "range", min, max, value, "aria-label": label });
+  input.addEventListener("input", () => { out.textContent = input.value + unit; onChange(+input.value); });
+  const r = rowOf(label, el("div", { class: "slide" }, input, out));
+  r.set = v => { input.value = v; out.textContent = v + unit; };
+  r.input = input;
+  return r;
+}
+function toggle(label, value, onChange) {
+  let v = !!value;
+  const b = el("button", { type: "button", class: "tog" });
+  const draw = () => { b.textContent = (v ? "☑ " : "☐ ") + label; b.setAttribute("aria-pressed", v); b.classList.toggle("on", v); };
+  b.addEventListener("click", () => { v = !v; draw(); if (onChange) onChange(v); });
+  draw(); return { el: b, get value() { return v; } };
+}
+function field(label, value, onInput, o = {}) {
+  const input = el("input", { type: "text", value, class: o.mono ? "mono" : "", autocomplete: "off", spellcheck: "false", autocapitalize: "off", "aria-label": label });
+  input.addEventListener("input", () => onInput && onInput(input.value));
+  return { el: rowOf(label, input), input, get value() { return input.value; }, set value(v) { input.value = v; if (onInput) onInput(v); } };
+}
+function panel(title, color = "var(--cyan)", note = null) {
+  const c = el("section", { class: "card", style: { "--c": color } }, el("h3", {}, title));
+  if (note) c.append(el("p", { class: "note" }, note));
+  return c;
+}
+const h3 = t => el("h3", { class: "sec" }, t);
+function infoBox(title, lines, color, bullet = "★  ") {
+  return el("section", { class: "card info", style: { "--c": color } }, el("h3", {}, title), el("ul", {}, lines.map(l => el("li", {}, bullet + l))));
+}
+async function copyText(text, b) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    try { const t = el("textarea", { style: { position: "fixed", opacity: "0" } }); t.value = text; document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove(); } catch (e2) {}
+  }
+  const old = "📋 Copy";
+  b.textContent = ok ? "✅ Copied!" : "⚠ Select the code and copy it";
+  setTimeout(() => { b.textContent = old; }, 1700);
+}
+function codeBox({ code = "", name = "page.html", editable = true, check = false, css = false, onChange = null, reset = true, minLines = 4 }) {
+  let original = code, view;
+  const result = el("div", { class: "doctor", hidden: true });
+  const btns = el("div", { class: "btns" });
+  const box = el("div", { class: "codebox" }, el("div", { class: "codebar" }, el("span", { class: "dots" }, el("i"), el("i"), el("i")), el("span", { class: "fname" }, name), btns));
+  if (editable) {
+    view = el("textarea", { class: "code", spellcheck: "false", autocapitalize: "off", autocomplete: "off", "aria-label": "Code editor - you can type here" });
+    view.addEventListener("input", () => { grow(); if (onChange) onChange(view.value); });
+  } else view = el("pre", { class: "code" });
+  const grow = () => { if (editable) view.rows = Math.max(minLines, view.value.split("\n").length + 1); };
+  box.append(view, result);
+  const api = {
+    el: box, area: view,
+    get() { return editable ? view.value : view.textContent; },
+    set(c) { if (editable) { view.value = c; grow(); } else view.innerHTML = highlight(c, css); },
+    check() {
+      const p = checkHtml(api.get());
+      result.hidden = false; result.innerHTML = "";
+      if (p.length) { result.className = "doctor bad"; result.append("🩺 I found some problems:", el("ul", {}, p.map(x => el("li", {}, x)))); }
+      else { result.className = "doctor ok"; result.textContent = "✅ Healthy code! No problems found."; }
+    },
+    changed() { grow(); if (onChange) onChange(view.value); },
+  };
+  const copyB = btn("📋 Copy", () => copyText(api.get(), copyB), "small dark");
+  if (check) btns.append(btn("🩺 Check my code", () => api.check(), "small dark"));
+  if (editable && reset) btns.append(btn("↺ Reset", () => { api.set(original); if (onChange) onChange(original); result.hidden = true; }, "small dark"));
+  btns.append(copyB);
+  api.set(code);
+  return api;
+}
+function wrapSelection(area, before, after = "") {
+  const s = area.selectionStart, e = area.selectionEnd, chosen = area.value.slice(s, e);
+  area.setRangeText(before + chosen + after, s, e, "end");
+  if (!chosen && after) { const p = s + before.length; area.setSelectionRange(p, p); }
+  area.focus();
+  area.dispatchEvent(new Event("input"));
+}
+
+// ---------- quiz cards ----------
+function quizCard(q) {
+  const res = el("p", { class: "qres", "aria-live": "polite" });
+  let solved = false;
+  const opts = q.options.map((o, i) => {
+    const b = el("button", { type: "button", class: "qopt" }, `${"ABCD"[i]}.   ${o}`);
+    b.addEventListener("click", () => {
+      if (solved) return;
+      if (i === q.answer) { solved = true; b.classList.add("right"); b.textContent += "   ✔"; res.style.color = "var(--green)"; res.textContent = "✅ Correct!  " + (q.explain || ""); }
+      else { b.classList.add("wrong"); res.style.color = "var(--red)"; res.textContent = "❌ Not quite - try again!"; }
+    });
+    return b;
+  });
+  return el("section", { class: "card", style: { "--c": "var(--pink)" } }, el("p", { style: { fontWeight: 900, fontSize: "18px", marginBottom: "6px" } }, q.question), opts, res);
+}
+
+// ---------- GAME 1: quick game (timer, score, streak) ----------
+function cheer(a) { return a >= .9 ? "Outstanding! You are a UBverse genius!" : a >= .6 ? "Great job! Play again to beat your best score." : a >= .3 ? "Good try! Read the Learn tab again and you will win." : "Keep practising - every expert started as a beginner!"; }
+function quickGame({ id, title, rules, make, rounds = 10, seconds = 15, color = "var(--pink)" }) {
+  const box = el("div", { class: "game", style: { "--c": color } });
+  let st = null, timer = null, token = 0;
+  const stop = () => { if (timer) clearInterval(timer); timer = null; };
+  function intro() {
+    stop(); box.innerHTML = "";
+    box.append(el("h3", {}, title), el("p", {}, rules), el("p", { class: "best" }, "🏅 Your best score: " + getBest(id)), btn("▶ Start Game", start, "big"));
+  }
+  function start() { st = { round: 0, score: 0, streak: 0, bestStreak: 0, correct: 0 }; ask(); }
+  function ask() {
+    stop();
+    if (st.round >= rounds) return finish();
+    st.round++; const q = make(); st.q = q; st.answered = false; st.left = seconds * 10;
+    const my = ++token;
+    box.innerHTML = "";
+    const bar = el("i");
+    box.append(el("div", { class: "gtop" }, el("span", {}, `Question ${st.round} / ${rounds}`), el("span", { class: "score" }, `⭐ Score ${st.score}`), el("span", { class: "streak" }, `🔥 Streak ${st.streak}`)), el("div", { class: "timer" }, bar), el("p", { class: "prompt" }, q.prompt));
+    if (q.code) box.append(el("pre", { class: "code snippet", html: highlight(q.code, q.css) }));
+    if (q.draw) { const holder = el("div"); q.draw(holder); box.append(holder); }
+    const opts = el("div", { class: "opts" });
+    st.btns = q.options.map((o, i) => {
+      const b = q.swatches ? el("button", { type: "button", class: "opt sw-opt", style: { background: o }, "aria-label": "Colour box " + (i + 1) }) : el("button", { type: "button", class: "opt" + (q.mono ? " mono" : "") }, o);
+      b.addEventListener("click", () => choose(i)); opts.append(b); return b;
+    });
+    st.fb = el("p", { class: "fb", "aria-live": "polite" }); st.next = el("div");
+    box.append(opts, st.fb, st.next);
+    timer = setInterval(() => {
+      if (!box.isConnected) return stop();
+      if (my !== token || st.answered) return;
+      st.left--; const part = Math.max(0, st.left / (seconds * 10));
+      bar.style.width = (part * 100) + "%";
+      bar.style.background = part > .5 ? "var(--cyan)" : part > .25 ? "var(--yellow)" : "var(--red)";
+      if (st.left <= 0) choose(null);
+    }, 100);
+  }
+  function choose(i) {
+    if (st.answered) return; st.answered = true; stop();
+    const q = st.q;
+    st.btns.forEach((b, j) => {
+      if (j === q.answer) b.classList.add("right"); else if (j === i) b.classList.add("wrong");
+      if (q.swatches) { b.textContent = q.options[j]; b.style.color = textOn(q.options[j]); }
+    });
+    if (i === q.answer) {
+      const gain = 10 + Math.floor(st.left / 10) + (st.streak >= 2 ? 5 : 0);
+      st.score += gain; st.streak++; st.correct++; st.bestStreak = Math.max(st.bestStreak, st.streak);
+      st.fb.className = "fb good"; st.fb.textContent = `✅ Correct!  +${gain} points.   ${q.explain || ""}`;
+    } else {
+      st.streak = 0;
+      st.fb.className = "fb badf";
+      st.fb.textContent = `${i === null ? "⏰ Time is up!" : "❌ Oops!"}${q.swatches ? "" : `  The answer is:  ${q.options[q.answer]}.`}   ${q.explain || ""}`;
+    }
+    st.next.append(btn(st.round < rounds ? "Next ▶" : "See my score 🏆", ask));
+  }
+  function finish() {
+    const [best, isNew] = record(id, st.score);
+    const a = st.correct / rounds, stars = a >= .9 ? 3 : a >= .6 ? 2 : a >= .3 ? 1 : 0;
+    box.innerHTML = "";
+    box.append(el("h3", {}, "🏆 Game Over!"), el("div", { class: "stars" }, "★".repeat(stars) + "☆".repeat(3 - stars)),
+      el("p", { style: { fontWeight: 900, fontSize: "19px" } }, `Score: ${st.score}     Correct: ${st.correct} / ${rounds}     Best streak: ${st.bestStreak}`),
+      el("p", { style: { fontWeight: 900, color: isNew ? "var(--green)" : "var(--grey)", margin: "6px 0" } }, isNew ? "🎉 NEW BEST SCORE!" : `Your best score: ${best}`),
+      el("p", { style: { marginBottom: "12px" } }, cheer(a)), el("div", { class: "btns" }, btn("↻ Play Again", start), btn("📜 Rules", intro, "dark")));
+  }
+  intro();
+  return box;
+}
+
+// ---------- GAME 2: arrange game (pieces in the right order) ----------
+function autoIndent(lines) {
+  let level = 0;
+  return lines.map(line => {
+    const t = line.trim();
+    if (t.startsWith("</")) level = Math.max(0, level - 1);
+    const out = "  ".repeat(level) + t;
+    const m = /^<([A-Za-z0-9]+)/.exec(t);
+    if (m && !t.startsWith("</") && !VOID.has(m[1].toLowerCase()) && !t.includes(`</${m[1]}`)) level++;
+    return out;
+  });
+}
+function arrangeGame({ id, title, rules, rounds, color = "var(--cyan)" }) {
+  const box = el("div", { class: "game", style: { "--c": color } });
+  let index = 0, stars = 0;
+  function intro() {
+    box.innerHTML = "";
+    box.append(el("h3", {}, title), el("p", {}, rules), el("p", { class: "best" }, `🏅 Your best: ${getBest(id)} ⭐ out of ${3 * rounds.length}`), btn("▶ Start Game", () => { index = 0; stars = 0; show(); }, "big"));
+  }
+  function show() {
+    const r = rounds[index], lines = r.lines !== false;
+    let built = [], placed = [], mistakes = 0, done = false;
+    box.innerHTML = "";
+    const answer = el("pre", { class: "code snippet" });
+    const mist = el("span", { class: "muted", style: { fontWeight: 900, marginLeft: "auto" } }, "Mistakes: 0");
+    const fb = el("p", { class: "fb", "aria-live": "polite" }), next = el("div");
+    const pieces = shuffle([...r.pieces, ...(r.extras || [])]);
+    const longest = Math.max(...pieces.map(p => p.trim().length));
+    const tiles = el("div", { class: "tiles" + (longest > 22 ? " two" : "") });
+    const redraw = () => {
+      let text;
+      if (lines) { text = autoIndent(built).join("\n"); if (built.length < r.pieces.length) text += (built.length ? "\n" : "") + "   ... tap the next line"; }
+      else { text = built.join(""); if (built.length < r.pieces.length) text += "  ...  "; }
+      answer.innerHTML = highlight(text);
+    };
+    pieces.forEach(p => {
+      const t = el("button", { type: "button", class: "tile" }, p.trim());
+      t.addEventListener("click", () => {
+        if (done) return;
+        const expected = r.pieces[built.length];
+        if (p.trim() === expected.trim()) {
+          built.push(expected); placed.push(t); t.hidden = true; redraw();
+          if (built.length === r.pieces.length) complete();
+          else { fb.className = "fb good"; fb.textContent = "✔ Good! Keep going."; }
+        } else {
+          mistakes++; mist.textContent = "Mistakes: " + mistakes; mist.style.color = "var(--red)";
+          t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake");
+          fb.className = "fb badf"; fb.textContent = "❌ " + ((r.why || {})[p.trim()] || "Not that one! Think: what comes next?");
+        }
+      });
+      tiles.append(t);
+    });
+    function complete() {
+      done = true;
+      const s = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1; stars += s;
+      fb.className = "fb good"; fb.textContent = `🎉 Round complete!   ${"★".repeat(s)}${"☆".repeat(3 - s)}   ${r.done || ""}`;
+      next.append(index + 1 < rounds.length ? btn("Next round ▶", () => { index++; show(); }) : btn("See my stars 🏆", finish));
+    }
+    const undo = () => { if (built.length && !done) { built.pop(); placed.pop().hidden = false; redraw(); } };
+    box.append(el("h3", {}, `Round ${index + 1} / ${rounds.length}:  ${r.title}`), el("p", { class: "muted", style: { marginBottom: "10px" } }, r.hint || "Tap the pieces in the right order."),
+      answer, tiles, el("div", { class: "btns" }, btn("↶ Undo", undo, "small dark"), btn("↻ Restart round", show, "small dark"), mist), fb, next);
+    redraw();
+  }
+  function finish() {
+    const [best, isNew] = record(id, stars), most = 3 * rounds.length;
+    box.innerHTML = "";
+    box.append(el("h3", {}, "🏆 All rounds done!"), el("p", { style: { fontWeight: 900, fontSize: "20px" } }, `You collected ${stars} ⭐ out of ${most}.`),
+      el("p", { style: { fontWeight: 900, color: isNew ? "var(--green)" : "var(--grey)", margin: "6px 0" } }, isNew ? "🎉 NEW BEST!" : `Your best: ${best} ⭐`),
+      el("p", { style: { marginBottom: "12px" } }, cheer(stars / most)), el("div", { class: "btns" }, btn("↻ Play Again", () => { index = 0; stars = 0; show(); }), btn("📜 Rules", intro, "dark")));
+  }
+  intro();
+  return box;
+}
+
+// ---------- lesson tables ----------
+function lessonTables(current) {
+  const out = [];
+  for (const t of D.topics) {
+    out.push(el("h3", { class: "sec" }, t.title), el("p", {}, t.about));
+    const rows = t.steps.map(([pid, name], i) => {
+      const here = pid === current;
+      const tr = el("tr", { class: here ? "here" : "go" },
+        el("td", {}, el("b", {}, `Step ${i + 1}`)), el("td", {}, `•  ${name}`),
+        el("td", { "data-status": pid, html: statusHTML(pid) }),
+        el("td", {}, here ? el("b", { style: { color: "var(--yellow)" } }, "📍 You are here") : el("a", { class: "lk", href: "#" + slugOf(pid), onclick: e => { e.preventDefault(); go(pid); } }, `Go to Step ${i + 1} →`)));
+      if (!here) tr.addEventListener("click", e => { if (e.target.tagName !== "A") go(pid); });
+      return tr;
+    });
+    out.push(el("table", { class: "lessons" }, el("thead", {}, el("tr", {}, ["Step No.", "Topic Name", "Status", "Link"].map(h => el("th", {}, h)))), el("tbody", {}, rows)));
+  }
+  return out;
+}
+const footer = () => el("footer", { class: "foot" }, "Made with ♥ by Utkarsh Bansal  •  UBverse", el("b", {}, "SCIENCE • TECH • FUN"));
+
+// =============================================================
+//  THE 12 BUILDER TOOLS
+// =============================================================
+const TOOLS = {}, GAMES = {};
+const dataOf = pid => D.steps[pid].data;
+const toolHead = (p, title, lead) => p.append(el("h2", { class: "big" }, title), el("p", { class: "lead" }, lead));
+const page = (title, body, bodyStyle = "") => `<!DOCTYPE html>
+<html>
+  <head>
+    <title>${title}</title>
+  </head>
+  <body${bodyStyle ? ` style="${bodyStyle}"` : ""}>
+${indent(body, 4)}
+  </body>
+</html>`;
+
+// ---- Step 1: Page Maker ----
+TOOLS.coding = p => {
+  toolHead(p, "🛠 Page Maker", "Fill in the boxes. UBverse writes the HTML code for you and shows the page in the mini browser!");
+  const up = debounce(update, 150);
+  const card = panel("✏ Your page", "var(--cyan)", "Tip: you can type tags too - try <b>wow</b> inside a paragraph!");
+  const f = {};
+  [["title", "Tab title", "My First Web Page"], ["heading", "Big heading", "Hello, World!"], ["p1", "Paragraph 1", "This is my very first web page."], ["p2", "Paragraph 2", "I am learning HTML at <b>UBverse</b>."], ["name", "Made by", "Utkarsh"]]
+    .forEach(([k, l, v]) => { f[k] = field(l, v, up); card.append(f[k].el); });
+  const bg = swatches(["#ffffff", "#121212", "#1e1e2f", "#fff3e0", "#e3f2fd", "#e8f5e9"], "#ffffff", up);
+  const fg = swatches(["#000000", "#ffffff", "#333366", "#00ffcc", "#ffcc00"], "#000000", up);
+  const hc = swatches(["#000000", "#ff007f", "#00ffcc", "#1565c0", "#e65100", "#ffffff"], "#ff007f", up);
+  card.append(rowOf("Page colour", bg.el), rowOf("Text colour", fg.el), rowOf("Heading colour", hc.el));
+  const br = browser("myfirstpage.html", 280), code = codeBox({ name: "myfirstpage.html", editable: false });
+  p.append(card, h3("🌐 Live preview"), br.el, h3("💻 Your HTML code (written for you!)"), code.el,
+    infoBox("🎯 Challenges", ["Make the page dark: page colour #121212 and white text.", "Change the tab title - look at the mini browser tab!", "Type <i> and </i> around a word in a paragraph.", "Press 📋 Copy and paste the code into Notepad on a computer to make a real .html file."], "var(--pink)", "☐  "));
+  function update() {
+    const v = Object.fromEntries(Object.entries(f).map(([k, x]) => [k, x.value]));
+    const html = page(v.title, `<h1 style="color: ${hc.value};">${v.heading}</h1>\n<p>${v.p1}</p>\n<p>${v.p2}</p>\n<p><i>Made by ${v.name}</i></p>`, `background-color: ${bg.value}; color: ${fg.value};`);
+    code.set(html); br.show(html);
+  }
+  update();
+};
+
+// ---- Step 2: Tag Doctor + Heading Lab ----
+TOOLS.coding_step2 = p => {
+  const d = dataOf("coding_step2");
+  toolHead(p, "🩺 Tag Doctor", "Type or paste ANY HTML and press 🩺 Check my code. The doctor finds tags that are never closed, closed in the wrong order, or spelled wrong.");
+  const br = browser("patient.html", 220);
+  const cb = codeBox({ code: d.SICK_PAGES[0], name: "patient.html", check: true, onChange: debounce(v => br.show(v), 250) });
+  const load = code => { cb.set(code); cb.check(); br.show(code); };
+  p.append(el("div", { class: "btns" }, btn("🤒 Load a sick page", () => load(pick(d.SICK_PAGES)), "dark"), btn("💚 Load a healthy page", () => load(d.HEALTHY_PAGE), "dark")), cb.el,
+    h3("🌐 What the browser shows"), el("p", { class: "muted" }, "Browsers try to GUESS what you meant when the code is broken - so a page can look OK and still be sick!"), br.el);
+  load(d.SICK_PAGES[0]);
+  const notes = { 1: "the BIGGEST - use it once for the page title", 2: "big - for main sections", 3: "medium - for smaller parts", 4: "the same size as normal text, but bold", 5: "small", 6: "the smallest heading" };
+  const lab = panel("🔠 Heading Size Lab - slide to change the heading number", "var(--cyan)");
+  const show = el("div", { class: "hlab" }), code = el("div", { class: "hcode" });
+  const set = n => { show.textContent = `Heading ${n}`; show.style.fontSize = d.HEADING_PX[n] + "px"; code.textContent = `<h${n}>Heading ${n}</h${n}>      ← ${notes[n]}`; };
+  lab.append(slider("Heading number", 1, 6, 1, set), show, code);
+  p.append(lab); set(1);
+};
+
+// ---- Step 3: Text Studio ----
+TOOLS.coding_step3 = p => {
+  const d = dataOf("coding_step3");
+  toolHead(p, "✍ Text Studio", "Write text, turn it into HTML and see exactly what the browser shows.");
+  const magic = panel("✨ Poem → HTML magic", "var(--cyan)", "Type a poem. Press Enter for a new line and leave an EMPTY line between verses.");
+  const poem = el("textarea", { class: "plain", rows: 8, "aria-label": "Your poem" }); poem.value = d.START_POEM;
+  const useBr = toggle("Use <br> for new lines", true), useP = toggle("Put each verse in <p>", true);
+  magic.append(poem, el("div", { class: "btns", style: { marginTop: "10px" } }, useBr.el, useP.el, btn("✨ Turn it into HTML", convert)));
+  const br = browser("poem.html", 300);
+  const ed = codeBox({ code: d.START_HTML, name: "text_studio.html", check: true, onChange: debounce(v => br.show(v), 200), minLines: 8 });
+  const tools = el("div", { class: "btns", style: { margin: "6px 0" } });
+  [["<p>", "<p>", "</p>"], ["<br>", "<br>", ""], ["<hr>", "\n<hr>\n", ""], ["B", "<b>", "</b>"], ["I", "<i>", "</i>"], ["U", "<u>", "</u>"], ["Mark", "<mark>", "</mark>"], ["Small", "<small>", "</small>"], ["&nbsp;", "&nbsp;", ""]]
+    .forEach(([t, a, b]) => tools.append(btn(t, () => wrapSelection(ed.area, a, b), "small dark")));
+  p.append(magic, h3("🛠 HTML editor"), el("p", { class: "muted" }, "Select some words, then tap a button to put tags around them (or tap to add a tag where the cursor is)."), tools, ed.el, h3("🌐 Live preview"), br.el,
+    infoBox("👀 Notice", ["Extra spaces in your code become ONE space in the browser.", "Without <br>, all the lines of a verse join into one long line.", "Switch OFF 'Use <br>' and press the magic button to see it!"], "var(--cyan)"));
+  function convert() {
+    const verses = poem.value.trim().split(/\n\s*\n/).filter(v => v.trim());
+    const blocks = verses.map(v => {
+      let inner = v.split("\n").map(l => esc(l.trim())).filter(Boolean).join(useBr.value ? "<br>\n" : "\n");
+      return useP.value ? `<p>\n${inner}\n</p>` : inner;
+    });
+    const body = "<h1>My Poem</h1>\n" + blocks.join(useP.value ? "\n" : useBr.value ? "<br><br>\n" : "\n");
+    const html = page("My Poem", body);
+    ed.set(html); br.show(html);
+  }
+  br.show(d.START_HTML);
+};
+
+// ---- Step 4: Image Builder ----
+TOOLS.coding_step4 = p => {
+  toolHead(p, "🖼 Image Builder", "Change the settings and watch your <img> tag (and the preview) change.");
+  const WEB = "https://picsum.photos/400/250";
+  const up = debounce(update, 80);
+  const file = el("input", { type: "file", accept: "image/*", hidden: true });
+  const src = field("src", WEB, up, { mono: true }), alt = field("alt (backup text)", "A beautiful view", up);
+  const kind = chips([["web", "🌍 Internet photo"], ["mine", "📁 My own picture..."], ["typed", "✏ I will type it"]], "web", v => {
+    if (v === "web") src.value = WEB;
+    if (v === "mine") file.click();
+    if (v === "typed") { src.input.focus(); src.input.select(); }
+  });
+  file.addEventListener("change", () => {
+    const f = file.files[0]; if (!f) return;
+    FILES[f.name] = URL.createObjectURL(f); src.value = f.name;
+  });
+  const a = panel("📷 Which picture?"); a.append(rowOf("Picture", kind.el), file, src.el, alt.el);
+  const vals = { w: 300, b: 3, r: 15 };
+  const color = swatches(null, "#00ffcc", up), circle = toggle("Make it a circle", false, up);
+  const b = panel("🎨 Size and style", "var(--pink)");
+  b.append(slider("Width (px)", 50, 600, 300, v => { vals.w = v; up(); }), slider("Border (px)", 0, 12, 3, v => { vals.b = v; up(); }), slider("Round corners", 0, 60, 15, v => { vals.r = v; up(); }), rowOf("Border colour", color.el), rowOf("Shape", circle.el));
+  const br = browser("my-picture.html", 380, true), code = codeBox({ name: "my_image.html", editable: false });
+  p.append(a, b, h3("👀 Preview"), br.el, el("p", { class: "muted" }, "(Internet photos only load on a real website - here UBverse shows a sample picture instead. Your own picture shows for real!)"), h3("💻 Your image tag"), code.el,
+    infoBox("💡 Good to know", ["For a real website, keep your picture in the SAME folder as the .html file and write just its name in src.", "A path like C:\\Users\\DELL\\photo.png only works on your own computer.", "Try width 600 and a circle - what happens?"], "var(--cyan)"));
+  function update() {
+    const st = [];
+    if (vals.b) st.push(`border: ${vals.b}px solid ${color.value};`);
+    if (circle.value) st.push("border-radius: 50%; object-fit: cover;"); else if (vals.r) st.push(`border-radius: ${vals.r}px;`);
+    const tag = `<img src="${src.value}"\n     alt="${esc(alt.value)}" width="${vals.w}"${circle.value ? ` height="${vals.w}"` : ""}${st.length ? `\n     style="${st.join(" ")}"` : ""}>`;
+    code.set(tag);
+    br.show(page("My Picture", `<h1>My Picture</h1>\n${tag}`, "background-color: #121212; color: white; font-family: Arial;"));
+  }
+  update();
+};
+
+// ---- Step 5: Link & Button Designer ----
+TOOLS.coding_step5 = p => {
+  const d = dataOf("coding_step5");
+  toolHead(p, "🔗 Link & Button Designer", "Pick what you want to make, design it, then TAP it in the preview to test it.");
+  const up = debounce(update, 80);
+  const mode = chips([["link", "🔗 Text link"], ["fancy", "🎟 Button-style link"], ["button", "🔘 Real <button>"]], "fancy", up);
+  const text = field("Text on it", "Subscribe to UBverse", up), url = field("Link goes to (href)", "https://www.youtube.com", up, { mono: true });
+  const quick = el("div", { class: "btns" }, d.QUICK_LINKS.map(([n, l]) => btn(n, () => { url.value = l; }, "small dark")));
+  const tab = toggle('Open in a new tab (target="_blank")', true, up), msg = field("Pop-up message", "Welcome to UBverse!", up);
+  const a = panel("1. What do you want to make?"); a.append(rowOf("Make a...", mode.el), text.el, url.el, rowOf("Quick pick", quick), rowOf("New tab?", tab.el), msg.el);
+  const v = { size: 20, pad: 12, round: 10 };
+  const bg = swatches(null, "#ff007f", up), fg = swatches(["#ffffff", "#121212", "#ffcc00", "#00ffcc"], "#ffffff", up), bold = toggle("Bold text", true, up);
+  const dark = chips([["dark", "🌙 Dark page"], ["light", "☀ Light page"]], "dark", up);
+  const b = panel("2. Style it", "var(--pink)");
+  b.append(rowOf("Main colour", bg.el), rowOf("Text colour", fg.el), slider("Text size", 12, 36, 20, x => { v.size = x; up(); }), slider("Padding", 4, 30, 12, x => { v.pad = x; up(); }), slider("Round corners", 0, 30, 10, x => { v.round = x; up(); }), rowOf("Bold?", bold.el), rowOf("Page", dark.el));
+  const br = browser("my-link.html", 200), code = codeBox({ name: "my_link.html", editable: false });
+  p.append(a, b, h3("👆 Try it! Tap it in the preview"), br.el, h3("💻 Your code"), code.el);
+  function update() {
+    const t = esc(text.value), tgt = tab.value ? ' target="_blank"' : "", href = url.value.replace(/"/g, "%22"), w = bold.value ? " font-weight: bold;" : "";
+    const look = `background-color: ${bg.value}; color: ${fg.value};\n          padding: ${v.pad}px ${v.pad * 2}px; border-radius: ${v.round}px;\n          font-size: ${v.size}px;${w}`;
+    let snip;
+    if (mode.value === "link") snip = `<a href="${href}"${tgt}\n   style="color: ${bg.value}; font-size: ${v.size}px;${w}">${t}</a>`;
+    else if (mode.value === "fancy") snip = `<a href="${href}"${tgt}\n   style="${look}\n          text-decoration: none; display: inline-block;">\n   ${t}\n</a>`;
+    else { const m = msg.value.replace(/\\/g, "").replace(/'/g, "\\'").replace(/"/g, "&quot;"); snip = `<button onclick="alert('${m}')"\n   style="${look}\n          border: none; cursor: pointer;">\n   ${t}\n</button>`; }
+    code.set(snip);
+    const isDark = dark.value === "dark";
+    br.show(page("My Link", snip, `background-color: ${isDark ? "#121212" : "#ffffff"}; color: ${isDark ? "white" : "black"}; font-family: Arial; padding: 30px; text-align: center;`));
+  }
+  update();
+};
+
+// ---- Step 6: List Maker ----
+TOOLS.coding_step6 = p => {
+  const d = dataOf("coding_step6");
+  toolHead(p, "📋 List Maker", "Type one item per line. Start a line with a  -  to put it INSIDE the item above it (a nested list).");
+  const up = debounce(update, 200);
+  const title = field("List title", "My Favourite Gadgets", up);
+  const items = el("textarea", { class: "plain", rows: 9, "aria-label": "List items" }); items.value = d.START_ITEMS; items.addEventListener("input", up);
+  const kind = chips(d.LIST_TYPES, "ul", up), bullet = chips([["disc", "• disc"], ["circle", "◦ circle"], ["square", "▪ square"], ["none", "none"]], "disc", up, { color: "var(--cyan)" });
+  let start = 1;
+  const a = panel("✏ Your list"); a.append(title.el, items, rowOf("List type", kind.el), rowOf("Bullet shape", bullet.el), slider("Start number", 1, 20, 1, x => { start = x; up(); }));
+  const br = browser("my-list.html", 320), code = codeBox({ name: "my_list.html", editable: false });
+  p.append(a, h3("🌐 Live preview"), br.el, h3("💻 Your list code"), code.el, el("p", { class: "muted" }, "(Bullet shape works for <ul>. Start number works for numbered and lettered lists.)"));
+  function tags(top) {
+    if (kind.value === "ul") return [`<ul${bullet.value !== "disc" ? ` style="list-style-type: ${bullet.value};"` : ""}>`, "</ul>"];
+    return [`<ol${kind.value !== "1" ? ` type="${kind.value}"` : ""}${top && start > 1 ? ` start="${start}"` : ""}>`, "</ol>"];
+  }
+  function render(nodes, level, top) {
+    const pad = "  ".repeat(level), [o, c] = tags(top), out = [pad + o];
+    for (const n of nodes) {
+      if (n.kids.length) { out.push(`${pad}  <li>${n.text}`, ...render(n.kids, level + 2, false), `${pad}  </li>`); }
+      else out.push(`${pad}  <li>${n.text}</li>`);
+    }
+    out.push(pad + c); return out;
+  }
+  function update() {
+    const root = [], stack = [[-1, root]];
+    items.value.split("\n").filter(l => l.trim()).forEach(line => {
+      const m = /^[\s-]*/.exec(line)[0];
+      let depth = (m.match(/-/g) || []).length + Math.floor((m.match(/ {2}/g) || []).length);
+      depth = Math.min(depth, stack[stack.length - 1][0] + 1);
+      while (stack[stack.length - 1][0] >= depth) stack.pop();
+      const node = { text: esc(line.slice(m.length).trim()), kids: [] };
+      stack[stack.length - 1][1].push(node); stack.push([depth, node.kids]);
+    });
+    const lines = [`<h2>${esc(title.value)}</h2>`, ...(root.length ? render(root, 0, true) : [])];
+    code.set(lines.join("\n")); br.show(page(esc(title.value), lines.join("\n")));
+  }
+  update();
+};
+
+// ---- Step 7: Table Builder ----
+TOOLS.coding_step7 = p => {
+  const d = dataOf("coding_step7");
+  toolHead(p, "📊 Table Builder", "Pick the size, type in your cells - your table and its code appear below.");
+  const up = debounce(update, 200);
+  const vals = {}; d.DEFAULTS.forEach((r, i) => r.forEach((c, j) => { vals[i + "," + j] = c; }));
+  const size = { rows: 3, cols: 3, pad: 10 };
+  const heads = toggle("Top row is headings <th>", true, up), hc = swatches(null, "#ff007f", up), lc = swatches(null, "#00ffcc", up), dark = toggle("Dark page", true, up);
+  const grid = el("div", { class: "cells" });
+  const a = panel("📐 Size and style");
+  a.append(slider("Rows (not counting top)", 1, 6, 3, x => { size.rows = x; cells(); up(); }), slider("Columns", 1, 6, 3, x => { size.cols = x; cells(); up(); }), slider("Cell padding", 0, 20, 10, x => { size.pad = x; up(); }), rowOf("Top row", heads.el), rowOf("Heading colour", hc.el), rowOf("Border colour", lc.el), rowOf("Page", dark.el));
+  const b = panel("✏ Type in your cells", "var(--pink)"); b.append(grid);
+  const br = browser("my-table.html", 300), code = codeBox({ name: "my_table.html", editable: false });
+  p.append(a, b, h3("🌐 Live preview"), br.el, h3("💻 Your table code"), code.el);
+  function cells() {
+    grid.innerHTML = ""; grid.style.gridTemplateColumns = `repeat(${size.cols}, minmax(0,1fr))`;
+    for (let r = 0; r <= size.rows; r++) for (let c = 0; c < size.cols; c++) {
+      const k = r + "," + c, inp = el("input", { type: "text", value: vals[k] || "", class: r === 0 ? "h" : "", "aria-label": `Row ${r + 1} column ${c + 1}` });
+      inp.addEventListener("input", () => { vals[k] = inp.value; up(); }); grid.append(inp);
+    }
+  }
+  function update() {
+    const L = [`<table border="1" cellpadding="${size.pad}"`, `       style="border-collapse: collapse; border-color: ${lc.value};">`];
+    for (let r = 0; r <= size.rows; r++) {
+      const h = r === 0 && heads.value, cell = h ? "th" : "td";
+      L.push(`  <tr${h ? ` style="background-color: ${hc.value};"` : ""}>`);
+      for (let c = 0; c < size.cols; c++) L.push(`    <${cell}>${esc(vals[r + "," + c] || "")}</${cell}>`);
+      L.push("  </tr>");
+    }
+    L.push("</table>");
+    code.set(L.join("\n"));
+    br.show(page("My Table", "<h1>My Table</h1>\n" + L.join("\n"), (dark.value ? "background-color: #121212; color: white;" : "background-color: white; color: black;") + " font-family: Arial;"));
+  }
+  cells(); update();
+};
+
+// ---- CSS 1: CSS Playground ----
+const spec = s => s.startsWith("#") ? 100 : s.startsWith(".") ? 10 : s === "body" ? 0 : 1;
+const matches = (s, [tag, cls, id]) => s.startsWith("#") ? s.slice(1) === id : s.startsWith(".") ? s.slice(1) === cls : s === tag;
+TOOLS.topic2_step1 = p => {
+  const d = dataOf("topic2_step1");
+  toolHead(p, "🎨 CSS Playground", "Build CSS rules by tapping. The page shows what they do - and tells you which rule WON!");
+  let rules = JSON.parse(JSON.stringify(d.START_RULES)), history = [], value = null, border = [3, "#00ffcc"];
+  const ruleLine = el("div", { class: "rule" });
+  const valArea = el("div");
+  const sel = chips(d.SELECTORS, "h1", () => showRule(), { mono: true });
+  const prop = chips(d.PROPERTIES, "color", () => buildValue(), { mono: true, color: "var(--cyan)" });
+  const a = panel("1. Make a rule");
+  a.append(rowOf("Selector", sel.el), rowOf("Property", prop.el), valArea, ruleLine, el("div", { class: "btns" }, btn("➕ Add this rule", add), btn("↶ Undo", () => { if (history.length) { rules = history.pop(); render(); } }, "dark"), btn("🗑 Start again", () => { history.push(JSON.parse(JSON.stringify(rules))); rules = []; render(); }, "dark")));
+  const br = browser("css-playground.html", 300), winners = el("ul", { class: "winners" }), code = codeBox({ name: "style.css", editable: false, css: true });
+  p.append(a, h3("🌐 The page"), br.el, el("p", { style: { fontWeight: 900, marginTop: "8px" } }, "🏆 Who won?"), winners, h3("💻 Your style sheet"), code.el,
+    infoBox("🧪 Experiments", ["Give  p  the colour red, then give  .highlight  blue. Who wins?", "Now give  #special  a colour. The id beats everything!", "Give  body  a font-size - every element gets bigger (inherited).", "Give  body  a dark background-color for a dark page."], "var(--pink)", "☐  "));
+  function setVal(v) { value = v; showRule(); }
+  function buildValue() {
+    valArea.innerHTML = ""; const pr = prop.value;
+    if (pr === "color" || pr === "background-color") { value = NEON[0]; valArea.append(rowOf("Value", swatches([...NEON, "#000000", "#00b0ff"], value, setVal).el)); }
+    else if (pr === "font-size") { value = "24px"; valArea.append(slider("Value (px)", 10, 60, 24, x => setVal(x + "px"))); }
+    else if (pr === "border") { border = [3, "#00ffcc"]; value = "3px solid #00ffcc"; valArea.append(slider("Border width", 1, 10, 3, x => { border[0] = x; setVal(`${border[0]}px solid ${border[1]}`); }), rowOf("Border colour", swatches(null, "#00ffcc", c => { border[1] = c; setVal(`${border[0]}px solid ${border[1]}`); }).el)); }
+    else { const ch = { "text-align": ["left", "center", "right"], "font-weight": ["normal", "bold"], "font-style": ["normal", "italic"] }[pr]; value = pr === "text-align" ? "center" : ch[ch.length - 1]; valArea.append(rowOf("Value", chips(ch, value, setVal, { mono: true, color: "var(--yellow)" }).el)); }
+    showRule();
+  }
+  function showRule() { ruleLine.textContent = `${sel.value} { ${prop.value}: ${value}; }`; }
+  function add() {
+    history.push(JSON.parse(JSON.stringify(rules)));
+    const r = rules.find(x => x[0] === sel.value);
+    if (r) r[1][prop.value] = value; else rules.push([sel.value, { [prop.value]: value }]);
+    render();
+  }
+  function css() { return rules.map(([s, ps]) => `${s} {\n${Object.entries(ps).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}`).join("\n") || "/* No rules yet - add one above! */"; }
+  function render() {
+    const c = css(); code.set(c);
+    br.show(`<!DOCTYPE html>\n<html>\n  <head>\n    <title>CSS Playground</title>\n    <style>\n${indent(c, 6)}\n    </style>\n  </head>\n  <body>\n    <h1>UBverse</h1>\n    <p>This is a normal paragraph.</p>\n    <p class="highlight">This paragraph has class="highlight".</p>\n    <p id="special">This paragraph has id="special".</p>\n  </body>\n</html>`);
+    winners.innerHTML = "";
+    for (const elx of d.ELEMENTS) {
+      const found = rules.map((r, i) => [spec(r[0]), i, r]).filter(([, , r]) => r[0] !== "body" && matches(r[0], elx)).sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+      const win = {}; found.forEach(([, , [s, ps]]) => Object.keys(ps).forEach(k => { win[k] = s; }));
+      const name = `<${elx[0]}${elx[1] ? ` class="${elx[1]}"` : ""}${elx[2] ? ` id="${elx[2]}"` : ""}>`;
+      const list = Object.entries(win).map(([k, s]) => `${k} from ${s}`).join(", ");
+      winners.append(el("li", {}, `${name}  →  ${list || "no rules - browser defaults"}`));
+    }
+  }
+  buildValue(); render();
+};
+
+// ---- CSS 2: Colour Lab ----
+TOOLS.topic2_step2 = p => {
+  const d = dataOf("topic2_step2");
+  toolHead(p, "🌈 Colour Lab", "Every colour on a screen is a mix of RED, GREEN and BLUE light. Mix your own!");
+  let rgb = [255, 0, 127], alpha = 100, palette = ["#ff007f", "#00ffcc", "#ffcc00"];
+  const hex = () => r2h(...rgb);
+  const big = el("div", { class: "bigswatch" });
+  const sliders = ["🔴 Red", "🟢 Green", "🔵 Blue"].map((n, i) => slider(n, 0, 255, rgb[i], x => { rgb[i] = x; update(); }));
+  const al = slider("👻 See-through %", 0, 100, 100, x => { alpha = x; update(); });
+  const outs = {}; const reads = ["HEX", "RGB", "RGBA"].map(k => { outs[k] = el("code"); const b = btn("📋 Copy", () => copyText(outs[k].textContent, b), "small dark"); return el("div", { class: "readout" }, el("b", {}, k), outs[k], b); });
+  const picker = el("input", { type: "color", value: hex(), "aria-label": "Pick any colour" }); picker.addEventListener("input", () => setColor(picker.value));
+  const pal = el("div", { class: "palette" });
+  const a = panel("🎚 Mix a colour");
+  a.append(big, ...sliders, al, ...reads,
+    el("div", { class: "btns", style: { margin: "10px 0" } }, el("label", { class: "more" }, "🎨 Pick ANY colour", picker), btn("🎲 Random", () => setColor(r2h(rnd(256), rnd(256), rnd(256))), "dark"), btn("💾 Save to palette", () => { if (!palette.includes(hex())) { palette = [...palette, hex()].slice(-10); drawPal(); upCode(); } }, "dark")),
+    el("div", { class: "btns" }, el("span", { class: "muted", style: { fontWeight: 800 } }, "Colour names:"), d.NAMED.map(n => btn(n, () => setColor(nameToHex(n)), "small dark"))));
+  const b = panel("🎨 My palette", "var(--pink)", "Tap a colour to load it. Save up to 10 colours."); b.append(pal);
+  const g1 = swatches(["#ff007f", "#7c4dff", "#ff5252", "#00b0ff"], "#ff007f", () => drawGrad()), g2 = swatches(["#00ffcc", "#ffcc00", "#00e676", "#121212"], "#00ffcc", () => drawGrad());
+  const dir = chips([["to right", "→ to right"], ["to bottom", "↓ to bottom"]], "to right", () => drawGrad(), { color: "var(--yellow)" });
+  const grad = el("div", { class: "grad" });
+  const c = panel("🌅 Gradient maker", "var(--yellow)"); c.append(rowOf("Colour 1", g1.el), rowOf("Colour 2", g2.el), rowOf("Direction", dir.el), grad);
+  const code = codeBox({ name: "colours.css", editable: false, css: true });
+  p.append(a, b, c, h3("💻 Your CSS"), code.el);
+  function setColor(h) { rgb = h2r(h); sliders.forEach((s, i) => s.set(rgb[i])); update(); }
+  function update() {
+    const h = hex(), shown = mix("#121212", h, alpha / 100);
+    big.style.background = shown; big.style.color = textOn(shown); big.textContent = h; picker.value = h;
+    outs.HEX.textContent = h; outs.RGB.textContent = `rgb(${rgb.join(", ")})`; outs.RGBA.textContent = `rgba(${rgb.join(", ")}, ${alpha / 100})`;
+    upCode();
+  }
+  function drawPal() { pal.innerHTML = ""; palette.forEach(col => pal.append(el("figure", {}, el("button", { type: "button", style: { background: col }, "aria-label": "Load " + col, onclick: () => setColor(col) }), col))); }
+  function drawGrad() { grad.style.background = `linear-gradient(${dir.value}, ${g1.value}, ${g2.value})`; upCode(); }
+  function upCode() { code.set(`.my-colour {\n  background-color: ${hex()};\n  color: ${textOn(hex())};\n}\n.see-through {\n  background-color: rgba(${rgb.join(", ")}, ${alpha / 100});\n}\n.gradient {\n  background: linear-gradient(${dir.value}, ${g1.value}, ${g2.value});\n}\n.palette {\n  /* ${palette.join("  ")} */\n}`); }
+  drawPal(); drawGrad(); update();
+};
+
+// ---- CSS 3: Text Styler ----
+const STACKS = { "Arial": "Arial, Helvetica, sans-serif", "Georgia": "Georgia, serif", "Courier New": "'Courier New', monospace", "Comic Sans MS": "'Comic Sans MS', 'Comic Neue', cursive", "Impact": "Impact, 'Arial Black', sans-serif", "Verdana": "Verdana, sans-serif", "Times New Roman": "'Times New Roman', Times, serif", "Trebuchet MS": "'Trebuchet MS', sans-serif" };
+TOOLS.topic2_step3 = p => {
+  toolHead(p, "🔤 Text Styler", "Design a title for your website. Everything you change shows up instantly - and the CSS is written for you.");
+  const up = debounce(update, 40), v = { size: 64, spacing: 4, glow: 14 };
+  const text = field("Your text", "UBverse", up), font = chips(Object.keys(STACKS), "Arial", up);
+  const flags = { bold: toggle("Bold", true, up), italic: toggle("Italic", false, up), underline: toggle("Underline", false, up), upper: toggle("UPPERCASE", true, up) };
+  const align = chips(["left", "center", "right"], "center", up, { color: "var(--cyan)" });
+  const color = swatches(null, "#ff007f", up), glowC = swatches(null, "#ff007f", up), bg = swatches(["#121212", "#000000", "#1e1e2f", "#ffffff", "#0d1b2a"], "#121212", up);
+  const a = panel("✏ Text and font"); a.append(text.el, rowOf("Font", font.el), slider("Size (px)", 12, 110, 64, x => { v.size = x; up(); }), slider("Letter spacing", 0, 30, 4, x => { v.spacing = x; up(); }), slider("Glow size", 0, 30, 14, x => { v.glow = x; up(); }));
+  const b = panel("🎨 Look", "var(--pink)"); b.append(rowOf("Style", el("div", { class: "btns" }, Object.values(flags).map(f => f.el))), rowOf("Align", align.el), rowOf("Text colour", color.el), rowOf("Glow colour", glowC.el), rowOf("Background", bg.el));
+  const inner = el("div"), box = el("div", { class: "stylebox" }, inner), code = codeBox({ name: "title.css", editable: false, css: true });
+  p.append(a, b, h3("👀 Preview"), box, el("p", { class: "muted" }, "(If a font is missing on this tablet, the browser uses the back-up font - that is why we always write one!)"), h3("💻 Your CSS"), code.el);
+  function update() {
+    const f = font.value, L = [`  font-family: ${STACKS[f]};`, `  font-size: ${v.size}px;`, `  color: ${color.value};`, `  text-align: ${align.value};`];
+    if (flags.bold.value) L.push("  font-weight: bold;"); if (flags.italic.value) L.push("  font-style: italic;");
+    if (flags.underline.value) L.push("  text-decoration: underline;"); if (flags.upper.value) L.push("  text-transform: uppercase;");
+    if (v.spacing) L.push(`  letter-spacing: ${v.spacing}px;`);
+    if (v.glow) L.push(`  text-shadow: 0 0 ${v.glow}px ${glowC.value}, 0 0 ${v.glow * 2}px ${glowC.value};`);
+    code.set(`.my-title {\n${L.join("\n")}\n}`);
+    inner.textContent = text.value || " ";
+    Object.assign(inner.style, { fontFamily: STACKS[f], fontSize: v.size + "px", color: color.value, textAlign: align.value, fontWeight: flags.bold.value ? "bold" : "normal", fontStyle: flags.italic.value ? "italic" : "normal", textDecoration: flags.underline.value ? "underline" : "none", textTransform: flags.upper.value ? "uppercase" : "none", letterSpacing: v.spacing + "px", textShadow: v.glow ? `0 0 ${v.glow}px ${glowC.value}, 0 0 ${v.glow * 2}px ${glowC.value}` : "none" });
+    box.style.background = bg.value;
+  }
+  update();
+};
+
+// ---- CSS 4: Theme Designer ----
+TOOLS.topic2_step4 = p => {
+  const d = dataOf("topic2_step4");
+  toolHead(p, "🌙 Theme Designer", "Design a dark theme AND a light theme, then flip between them - just like a real website switch!");
+  let themes = { dark: { ...d.PRESETS["UBverse Neon"][0] }, light: { ...d.PRESETS["UBverse Neon"][1] } }, mode = "dark";
+  const modeC = chips([["dark", "🌙 Dark theme"], ["light", "☀ Light theme"]], "dark", m => switchTo(m), { color: "var(--yellow)" });
+  const pickers = {};
+  const a = panel("🎨 Colours");
+  a.append(rowOf("Editing", modeC.el), rowOf("Ready themes", el("div", { class: "btns" }, Object.keys(d.PRESETS).map(n => btn(n, () => { themes = { dark: { ...d.PRESETS[n][0] }, light: { ...d.PRESETS[n][1] } }; switchTo(mode); }, "small dark")))));
+  d.KEYS.forEach(([k, label]) => { pickers[k] = swatches(d.PALETTES[k], themes.dark[k], c => { themes[mode][k] = c; apply(); }); a.append(rowOf(label, pickers[k].el)); });
+  const sw = el("button", { type: "button", class: "tsw" });
+  const prev = el("div", { class: "tprev" },
+    el("div", { class: "tn" }, el("span", { class: "tl" }, "UBVERSE"), el("span", {}, "Home"), el("span", {}, "Coding"), el("span", {}, "Science"), sw),
+    el("div", { class: "tc" }, el("h4", {}, "UBverse Theme Switcher"), el("p", {}, "Tap the switch at the top to change the theme! This is how your website will look."), el("button", { type: "button", onclick: () => switchTo(mode === "dark" ? "light" : "dark") }, "Switch Theme")),
+    el("div", { class: "tf" }, "Made with ♥ in UBverse"));
+  sw.addEventListener("click", () => switchTo(mode === "dark" ? "light" : "dark"));
+  const meters = {};
+  const m = panel("📏 Contrast check (can people read it?)", "var(--pink)");
+  [["bg", "Text on background"], ["card", "Text on card"]].forEach(([k, l]) => { const fill = el("i"), txt = el("span"); meters[k] = [fill, txt]; m.append(el("div", { class: "meter" }, el("span", {}, l), el("div", { class: "bar" }, fill, el("s", { style: { left: (100 * 4.5 / 21) + "%" } })), txt)); });
+  const code = codeBox({ name: "my_theme.html", editable: false });
+  p.append(a, h3("👀 Live preview"), prev, m, h3("💻 Your theme code"), code.el);
+  function switchTo(mm) { mode = mm; modeC.set(mm, false); d.KEYS.forEach(([k]) => pickers[k].set(themes[mm][k], false)); apply(); }
+  function apply() {
+    const t = themes[mode];
+    for (const k of ["bg", "card", "text", "accent"]) prev.style.setProperty("--" + k, t[k]);
+    prev.querySelector(".tc button").style.color = textOn(t.accent);
+    sw.textContent = mode === "dark" ? "☀ Light" : "🌙 Dark";
+    for (const [k, [fill, txt]] of Object.entries(meters)) {
+      const r = contrast(t.text, t[k]), good = r >= 4.5;
+      fill.style.width = Math.min(100, 100 * r / 21) + "%"; fill.style.background = good ? "var(--green)" : "var(--red)";
+      txt.style.color = good ? "var(--green)" : "var(--red)"; txt.textContent = `${r.toFixed(1)} : 1   ${good ? "✅ Easy to read" : "❌ Hard to read"}`;
+    }
+    const dk = themes.dark, lt = themes.light;
+    code.set(`<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Theme</title>
+    <style>
+      :root {
+        --bg: ${dk.bg};
+        --card: ${dk.card};
+        --text: ${dk.text};
+        --accent: ${dk.accent};
+      }
+      body.light {
+        --bg: ${lt.bg};
+        --card: ${lt.card};
+        --text: ${lt.text};
+        --accent: ${lt.accent};
+      }
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+        padding: 30px;
+        transition: 0.4s;
+      }
+      .card {
+        background-color: var(--card);
+        border: 2px solid var(--accent);
+        border-radius: 12px;
+        padding: 20px;
+        max-width: 420px;
+      }
+      h2 { color: var(--accent); }
+      button {
+        background-color: var(--accent);
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>UBverse Theme Switcher</h2>
+      <p>Click the button to switch the theme!</p>
+      <button onclick="document.body.classList.toggle('light')">
+        Switch Theme
+      </button>
+    </div>
+  </body>
+</html>`);
+  }
+  apply();
+};
+
+// ---- CSS 5: Navbar Builder ----
+TOOLS.topic2_step5 = p => {
+  const d = dataOf("topic2_step5");
+  toolHead(p, "🧭 Navbar Builder", "Design the menu for YOUR website. Point at (or tap) the links in the preview - they really glow!");
+  const up = debounce(update, 150);
+  let pad = 14;
+  const logo = field("Logo text", "UBVERSE", up), items = field("Menu items", "Home, Coding, Robotics, Science, YouTube", up);
+  const align = chips([["left", "⬅ Left"], ["center", "⬌ Centre"], ["right", "➡ Right"]], "left", up, { color: "var(--cyan)" });
+  const a = panel("✏ Menu"); a.append(logo.el, items.el, el("p", { class: "note" }, "(Separate the menu items with commas.)"), rowOf("Menu position", align.el), slider("Link padding", 6, 30, 14, x => { pad = x; up(); }));
+  const bar = swatches(["#1e1e2f", "#121212", "#0d1117", "#2a0f3d", "#ffffff", "#ff007f"], "#1e1e2f", up), link = swatches(null, "#00ffcc", up), hov = swatches(null, "#ff007f", up), acc = swatches(null, "#ff007f", up);
+  const line = toggle("Show a neon line under the bar", true, up), sticky = toggle("Stay on top when scrolling", true, up);
+  const b = panel("🎨 Colours", "var(--pink)"); b.append(rowOf("Bar colour", bar.el), rowOf("Link colour", link.el), rowOf("Hover colour", hov.el), rowOf("Logo + line", acc.el), rowOf("Bottom line", line.el), rowOf("Sticky", sticky.el));
+  const br = browser("my-navbar.html", 300, false), code = codeBox({ name: "my_navbar.html", editable: false });
+  p.append(a, b, h3("👀 Live preview (scroll inside it too!)"), br.el, h3("💻 Your navbar code"), code.el);
+  function update() {
+    const menu = items.value.split(",").map(s => esc(s.trim())).filter(Boolean).slice(0, 8);
+    const nav = [`background-color: ${bar.value};`, "display: flex;", "align-items: center;"];
+    if (line.value) nav.push(`border-bottom: 3px solid ${acc.value};`);
+    if (sticky.value) nav.push("position: sticky;", "top: 0;");
+    const html = `<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Navbar</title>
+    <style>
+      body {
+        margin: 0;
+        background-color: #121212;
+        color: white;
+        font-family: Arial, sans-serif;
+      }
+      nav {
+${nav.map(x => "        " + x).join("\n")}
+      }
+      nav .logo {
+        color: ${acc.value};
+        font-weight: bold;
+        font-size: 22px;
+        padding: 0 20px;
+      }
+      nav ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex: 1;
+        justify-content: ${d.ALIGN[align.value]};
+      }
+      nav a {
+        display: block;
+        color: ${link.value};
+        padding: ${pad}px 20px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      nav a:hover {
+        background-color: ${hov.value};
+        color: ${textOn(hov.value)};
+      }
+      .content { padding: 30px; height: 1500px; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">${esc(logo.value)}</div>
+      <ul>
+${menu.map(m => `        <li><a href="#">${m}</a></li>`).join("\n")}
+      </ul>
+    </nav>
+    <div class="content">
+      <h1>Welcome to ${esc(logo.value)}</h1>
+      <p>Point at the menu. Then scroll down!</p>
+    </div>
+  </body>
+</html>`;
+    code.set(html); br.show(html);
+  }
+  update();
+};
+
+// =============================================================
+//  THE 12 GAMES
+// =============================================================
+// ---- Step 1: Tag Catcher ----
+GAMES.coding = p => {
+  const d = dataOf("coding");
+  toolHead(p, "🎮 Tag Catcher", "HTML tags are falling from the sky! Tap the REAL tags to catch them (+10). Fake tags like <pizza> cost you a heart ♥. You have 45 seconds!");
+  const wrap = el("div", { class: "catcher" }), cv = el("canvas", { "aria-label": "Tag Catcher game" }); wrap.append(cv);
+  p.append(wrap, infoBox("📖 Real tags you might see", ["<h1> <h2> heading    <p> paragraph    <b> <i> <u> <mark> text style", "<br> new line    <hr> line    <img> picture    <a> link", "<ul> <ol> <li> lists    <table> <tr> tables    <div> box", "<html> <head> <title> <body> the page skeleton"], "var(--cyan)", ""));
+  const ctx = cv.getContext("2d");
+  let W = 800, H = 430, mode = "menu", items = [], pops = [], score = 0, lives = 3, time = 45, spawnIn = 0, last = null, fakes = [], message = "", msgColor = "#fff", best = 0, isNew = false;
+  const stars = Array.from({ length: 70 }, () => [Math.random(), Math.random()]);
+  function size() { W = wrap.clientWidth || 800; H = Math.round(Math.min(480, Math.max(360, W * 0.58))); const r = window.devicePixelRatio || 1; cv.width = W * r; cv.height = H * r; cv.style.height = H + "px"; ctx.setTransform(r, 0, 0, r, 0, 0); }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  const button = () => ({ x: W / 2 - 110, y: H * 0.68 - 28, w: 220, h: 56 });
+  function drawButton(text) { const b = button(); rr(b.x, b.y, b.w, b.h, 18); ctx.fillStyle = "#ff007f"; ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "900 20px Nunito, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, W / 2, b.y + b.h / 2); }
+  function draw() {
+    ctx.fillStyle = "#07071a"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#3a3a6a"; stars.forEach(([x, y]) => ctx.fillRect(x * W, y * H, 2, 2));
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (mode === "menu") {
+      ctx.fillStyle = "#ff007f"; ctx.font = `900 ${Math.min(40, W / 14)}px Orbitron, sans-serif`; ctx.fillText("TAG CATCHER", W / 2, H * 0.25);
+      ctx.fillStyle = "#fff"; ctx.font = "800 17px Nunito, sans-serif"; ctx.fillText("Tap only the REAL HTML tags. Avoid the fakes!", W / 2, H * 0.38);
+      ctx.fillStyle = "#ffcc00"; ctx.font = "900 16px Nunito, sans-serif"; ctx.fillText("Best score: " + getBest("tag_catcher"), W / 2, H * 0.47);
+      drawButton("▶  START"); return;
+    }
+    items.forEach(it => { rr(it.x - it.w / 2, it.y - 18, it.w, 36, 14); ctx.fillStyle = "#1e1e2f"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = it.color; ctx.stroke(); ctx.fillStyle = "#fff"; ctx.font = "700 16px 'JetBrains Mono', monospace"; ctx.fillText(it.text, it.x, it.y + 1); });
+    pops.forEach(pp => { ctx.globalAlpha = Math.max(0, pp.life); ctx.fillStyle = pp.color; ctx.font = "900 22px Nunito, sans-serif"; ctx.fillText(pp.text, pp.x, pp.y); ctx.globalAlpha = 1; });
+    ctx.textAlign = "left"; ctx.fillStyle = "#00ffcc"; ctx.font = "900 18px Nunito, sans-serif";
+    ctx.fillText(`⭐ ${score}      ${"♥".repeat(lives)}${"♡".repeat(3 - lives)}      ⏱ ${Math.max(0, Math.ceil(time))}s`, 16, 22);
+    ctx.textAlign = "center"; ctx.fillStyle = msgColor; ctx.font = "800 15px Nunito, sans-serif"; ctx.fillText(message, W / 2, H - 18);
+    if (mode === "over") {
+      rr(W * 0.1, H * 0.1, W * 0.8, H * 0.8, 22); ctx.fillStyle = "rgba(30,30,47,.96)"; ctx.fill(); ctx.strokeStyle = "#ff007f"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = "#ff007f"; ctx.font = `900 ${Math.min(32, W / 16)}px Orbitron, sans-serif`; ctx.fillText("GAME OVER", W / 2, H * 0.22);
+      ctx.fillStyle = "#fff"; ctx.font = "900 24px Nunito, sans-serif"; ctx.fillText("Score: " + score, W / 2, H * 0.34);
+      ctx.fillStyle = isNew ? "#00e676" : "#ffcc00"; ctx.font = "900 17px Nunito, sans-serif"; ctx.fillText(isNew ? "🎉 NEW BEST SCORE!" : "Best: " + best, W / 2, H * 0.43);
+      ctx.fillStyle = "#9a9ab0"; ctx.font = "700 14px Nunito, sans-serif"; ctx.fillText("Fake tags you tapped: " + ([...new Set(fakes)].join(", ") || "none - great job!"), W / 2, H * 0.52);
+      drawButton("↻  PLAY AGAIN");
+    }
+  }
+  function start() { mode = "play"; items = []; pops = []; score = 0; lives = 3; time = 45; spawnIn = 0; fakes = []; message = ""; last = null; requestAnimationFrame(frame); }
+  function frame(ts) {
+    if (!wrap.isConnected || mode !== "play") return;
+    if (!wrap.offsetParent) { last = null; requestAnimationFrame(frame); return; }   // tab hidden: pause
+    const dt = last == null ? 0 : Math.min(0.05, (ts - last) / 1000); last = ts;
+    time -= dt; spawnIn -= dt;
+    if (spawnIn <= 0) {
+      const real = Math.random() < 0.62, text = pick(real ? d.REAL_TAGS : d.FAKE_TAGS);
+      items.push({ text, real, x: 70 + Math.random() * (W - 140), y: -24, w: 24 + text.length * 11, speed: (50 + Math.random() * 40) * (1 + (45 - time) / 45), color: pick(["#ff007f", "#00ffcc", "#ffcc00", "#7c4dff", "#00b0ff"]) });
+      spawnIn = Math.max(0.45, 1.1 - (45 - time) * 0.015);
+    }
+    items.forEach(it => { it.y += it.speed * dt; }); items = items.filter(it => it.y < H + 30);
+    pops.forEach(pp => { pp.y -= 40 * dt; pp.life -= dt * 1.4; }); pops = pops.filter(pp => pp.life > 0);
+    if (time <= 0 || lives <= 0) { mode = "over"; [best, isNew] = record("tag_catcher", score); draw(); return; }
+    draw(); requestAnimationFrame(frame);
+  }
+  cv.addEventListener("pointerdown", e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (mode !== "play") { const b = button(); if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) start(); return; }
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      if (Math.abs(x - it.x) <= it.w / 2 + 6 && Math.abs(y - it.y) <= 24) {
+        items.splice(i, 1);
+        if (it.real) { score += 10; pops.push({ x: it.x, y: it.y, text: "+10", color: "#00e676", life: 1 }); message = `✔ ${it.text} is a real tag!`; msgColor = "#00e676"; }
+        else { lives--; fakes.push(it.text); pops.push({ x: it.x, y: it.y, text: "✘", color: "#ff5252", life: 1 }); message = `✘ ${it.text} is NOT a real HTML tag!`; msgColor = "#ff5252"; }
+        break;
+      }
+    }
+  });
+  new ResizeObserver(() => { size(); draw(); }).observe(wrap);
+  size(); draw();
+};
+
+// ---- Step 2 and Step 5: arrange games ----
+GAMES.coding_step2 = p => { toolHead(p, "🎮 Skeleton Builder", "Build web pages piece by piece!"); p.append(arrangeGame({ id: "skeleton_builder", title: "🦴 Skeleton Builder", rules: "Tap the pieces of code in the RIGHT order to build the page. Wrong pieces are traps! Fewer mistakes = more stars ⭐⭐⭐.", rounds: dataOf("coding_step2").SKELETON_ROUNDS })); };
+GAMES.coding_step5 = p => { toolHead(p, "🎮 Code Builder", "Build links and buttons from code pieces!"); p.append(arrangeGame({ id: "link_builder", title: "🧩 Code Builder", rules: "Tap the code pieces in the right order to build each link or button. Watch out for trap pieces!", rounds: dataOf("coding_step5").BUILD_ROUNDS, color: "var(--pink)" })); };
+
+// ---- Step 3: Style Spotter ----
+GAMES.coding_step3 = p => {
+  const d = dataOf("coding_step3"), tags = Object.keys(d.STYLES);
+  function styled() {
+    const tag = pick(tags), word = pick(d.WORDS), name = tag.slice(1, -1);
+    const options = shuffle([...sample(tags.filter(t => t !== tag), 3), tag]);
+    return { prompt: `Which tag makes the word '${word}' look like this?`, draw: h => h.append(el("div", { class: "paper", html: `I really love <${name}>${esc(word)}</${name}> so much!` })), options, answer: options.indexOf(tag), mono: true, explain: `${tag} ${d.STYLES[tag]}` };
+  }
+  function count() {
+    const paras = Array.from({ length: 1 + rnd(3) }, () => 1 + rnd(3)), total = paras.reduce((a, b) => a + b, 0), phrases = sample(d.PHRASES, total);
+    let k = 0;
+    const code = paras.map(size => "<p>" + Array.from({ length: size }, (_, i) => {
+      let t = phrases[k++];
+      if (Math.random() < 0.5) { const w = t.split(" "), cut = 1 + rnd(w.length - 1); t = w.slice(0, cut).join(" ") + "\n   " + w.slice(cut).join(" "); }
+      return t + (i < size - 1 ? "<br>" : "");
+    }).join("\n   ") + "</p>").join("\n");
+    const opts = new Set([total]);
+    for (const g of [code.split("\n").length, total + 1, total - 1, total + 2, total + 3]) if (g >= 1 && opts.size < 4) opts.add(g);
+    const options = [...opts].sort((a, b) => a - b);
+    return { prompt: "How many lines of text will the BROWSER show?", code, options: options.map(String), answer: options.indexOf(total), explain: "Only <br> and a new <p> start a new line. Pressing Enter in the code does NOT!" };
+  }
+  toolHead(p, "🎮 Style Spotter", "Spot the tags like a browser does!");
+  p.append(quickGame({ id: "style_spotter", title: "🔍 Style Spotter", rules: "Two kinds of questions: spot which tag made a word look special, and count the lines like a real browser. Answer fast for bonus points - 3 in a row = streak bonus! 🔥", make: () => Math.random() < .55 ? styled() : count() }));
+};
+
+// ---- Step 4: Bug Hunter ----
+GAMES.coding_step4 = p => {
+  const bugs = dataOf("coding_step4").BUGS;
+  const make = () => {
+    const [code, answer] = pick(bugs), others = [...new Set(bugs.map(b => b[1]).filter(a => a !== answer))];
+    const options = shuffle([...sample(others, 3), answer]);
+    return { prompt: "🐞 What is wrong with this image tag?", code, options, answer: options.indexOf(answer), explain: answer.startsWith("Nothing") ? "" : "Fix it and the picture works!" };
+  };
+  toolHead(p, "🎮 Bug Hunter", "Find the bugs in broken image tags!");
+  p.append(quickGame({ id: "bug_hunter", title: "🐞 Bug Hunter", rules: "Each image tag has a BUG (or maybe no bug at all!). Find what is wrong before the timer runs out.", make, seconds: 20 }));
+};
+
+// ---- Step 6: UL or OL? ----
+GAMES.coding_step6 = p => {
+  const d = dataOf("coding_step6"), looks = Object.keys(d.TYPE_LOOKS);
+  const make = () => {
+    if (Math.random() < .65) {
+      const ordered = Math.random() < .5, topic = pick(ordered ? d.ORDERED : d.UNORDERED);
+      return { prompt: `Which list is best for:  "${topic}" ?`, options: ["<ul>   •  Bullets", "<ol>   1.  Numbers"], answer: ordered ? 1 : 0, mono: true, explain: ordered ? "The ORDER matters here, so use numbers." : "The order does not matter, so bullets are fine." };
+    }
+    const answer = pick(looks), items = sample(["Science", "Tech", "Fun", "Robots", "Space", "Music", "Maths", "Art"], 3);
+    const options = shuffle([...sample(looks.filter(t => t !== answer), 3), answer]);
+    const open = answer, close = answer.startsWith("<ul") ? "</ul>" : "</ol>";
+    return { prompt: "Which opening tag makes a list that looks like this?", draw: h => h.append(el("div", { class: "paper", html: `${open}${items.map(i => `<li>${i}</li>`).join("")}${close}` })), options, answer: options.indexOf(answer), mono: true };
+  };
+  toolHead(p, "🎮 UL or OL?", "Bullets or numbers? Decide fast!");
+  p.append(quickGame({ id: "ul_or_ol", title: "📋 UL or OL?", rules: "Does the order matter? Then numbers <ol>! If not, bullets <ul>. Some questions also ask which tag makes a list look a certain way. Be quick!", make, rounds: 12, seconds: 10, color: "var(--cyan)" }));
+};
+
+// ---- Step 7: Table Counter ----
+GAMES.coding_step7 = p => {
+  const words = dataOf("coding_step7").WORDS;
+  const make = () => {
+    const rows = 3 + rnd(3), cols = 2 + rnd(3), grid = [Array.from({ length: cols }, (_, c) => `Col ${c + 1}`)];
+    for (let r = 1; r < rows; r++) grid.push(sample(words, cols));
+    const span = Math.random() < .35, tds = (rows - 1) * cols - (span ? cols - 1 : 0);
+    const asks = [["How many <tr> tags does this table need?", rows, `There are ${rows} rows, so ${rows} <tr> tags.`], ["How many <th> (heading) cells are there?", cols, `The top row has ${cols} heading cells.`], ["How many <td> cells are there?", tds, "Count every normal cell. A colspan cell counts as ONE."], ["How many columns does this table have?", cols, "Count the cells in the heading row."]];
+    const [prompt, ans, explain] = pick(asks), set = new Set([ans]);
+    for (const g of [ans + 1, ans - 1, ans + 2, rows * cols, ans + 3]) if (g >= 1 && set.size < 4) set.add(g);
+    const options = [...set].sort((a, b) => a - b), q = { prompt, options: options.map(String), answer: options.indexOf(ans), explain };
+    const rowsHtml = grid.map((r, i) => i === rows - 1 && span ? `<tr><td colspan="${cols}" style="text-align:center">Wide cell!</td></tr>` : `<tr>${r.map(c => i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join("")}</tr>`);
+    if (Math.random() < .3 && !span) q.code = `<table border="1">\n${grid.map((r, i) => "  <tr>" + r.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("\n")}\n</table>`;
+    else q.draw = h => h.append(el("div", { class: "paper", html: `<table>${rowsHtml.join("")}</table>` }));
+    return q;
+  };
+  toolHead(p, "🎮 Table Counter", "Count like a table expert!");
+  p.append(quickGame({ id: "table_counter", title: "🔢 Table Counter", rules: "Look at each table (or its code) and count rows, columns and cells. Every table is different - you can play forever!", make, seconds: 20, color: "var(--yellow)" }));
+};
+
+// ---- CSS 1: Name That Part ----
+GAMES.topic2_step1 = p => {
+  const d = dataOf("topic2_step1");
+  function part() {
+    const [sel, prop, val] = pick(d.GAME_RULES), code = `${sel} { ${prop}: ${val}; }`, which = pick(["The selector", "The property", "The value"]);
+    const start = { "The selector": 0, "The property": sel.length + 3, "The value": sel.length + 3 + prop.length + 2 }[which];
+    const len = { "The selector": sel, "The property": prop, "The value": val }[which].length;
+    const options = ["The selector", "The property", "The value", "The tag"];
+    return { prompt: "What is the HIGHLIGHTED part of this CSS rule called?", draw: h => h.append(el("pre", { class: "code snippet", style: { fontSize: "20px" }, html: highlight(code, true, [start, start + len]) })), options, answer: options.indexOf(which), explain: "selector { property: value; }" };
+  }
+  function selector() {
+    let name = pick(["note", "logo", "star", "menu", "hero", "box"]), kind = pick(["class", "id", "tag"]), html, right;
+    if (kind === "class") { html = `<p class="${name}">`; right = "." + name; }
+    else if (kind === "id") { html = `<div id="${name}">`; right = "#" + name; }
+    else { name = pick(["h2", "p", "li", "nav"]); html = `<${name}>`; right = name; }
+    const options = shuffle([...new Set([right, "." + name, "#" + name, name, `<${name}>`])].slice(0, 4));
+    return { prompt: `Which selector styles this element?     ${html}`, options, answer: options.indexOf(right), mono: true, explain: ".name for a class,  #name for an id,  just the name for a tag." };
+  }
+  function way() { const [code, right] = pick(d.WAYS), options = ["Inline CSS", "Internal CSS", "External CSS"]; return { prompt: "Which way of adding CSS is this?", code, options, answer: options.indexOf(right), explain: "Inline = style attribute, Internal = <style> tag, External = a .css file." }; }
+  toolHead(p, "🎮 Name That Part", "Selector, property or value?");
+  p.append(quickGame({ id: "name_that_part", title: "🏷 Name That Part", rules: "Is it the selector, the property or the value? Which selector styles an element? Inline, internal or external? Answer fast for bonus points!", make: () => { const r = Math.random(); return r < .45 ? part() : r < .8 ? selector() : way(); }, rounds: 12, seconds: 12 }));
+};
+
+// ---- CSS 2: Colour Guesser ----
+GAMES.topic2_step2 = p => {
+  const mixes = dataOf("topic2_step2").MIXES;
+  const dist = (a, b) => h2r(a).reduce((s, v, i) => s + Math.abs(v - h2r(b)[i]), 0);
+  const randomColor = () => r2h(...[0, 0, 0].map(() => 17 * rnd(16)));
+  const others = ans => { const out = []; while (out.length < 3) { const c = randomColor(); if ([...out, ans].every(x => dist(c, x) > 150)) out.push(c); } return out; };
+  const make = () => {
+    const kind = pick(["hex_to_swatch", "swatch_to_hex", "mix"]);
+    if (kind === "mix") { const [rgb, name] = pick(mixes), options = shuffle([...sample(mixes.map(m => m[1]).filter(n => n !== name), 3), name]); return { prompt: `What colour is   rgb(${rgb.join(", ")}) ?`, options, answer: options.indexOf(name), explain: "255 = full, 0 = none. Screens mix red, green and blue light!" }; }
+    const ans = randomColor(), options = shuffle([...others(ans), ans]);
+    if (kind === "hex_to_swatch") return { prompt: `Which box has the colour   ${ans} ?`, options, answer: options.indexOf(ans), swatches: true, explain: "Look at the RR GG BB pairs: big numbers mean more of that colour." };
+    return { prompt: "What is the HEX code of this colour?", draw: h => h.append(el("div", { class: "bigswatch", style: { background: ans } })), options, answer: options.indexOf(ans), mono: true, explain: "Hint: #ff.... has lots of red, #..ff.. lots of green, #....ff lots of blue." };
+  };
+  toolHead(p, "🎮 Colour Guesser", "Train your colour eyes!");
+  p.append(quickGame({ id: "colour_guesser", title: "👁 Colour Guesser", rules: "Find the box that matches the HEX code, find the HEX code that matches the box, and mix RGB colours in your head!", make, rounds: 12, color: "var(--cyan)" }));
+};
+
+// ---- CSS 3: Font Detective ----
+GAMES.topic2_step3 = p => {
+  const d = dataOf("topic2_step3");
+  const FAM = [["serif", "serif  (like Times / Georgia)"], ["sans-serif", "sans-serif  (like Arial)"], ["monospace", "monospace  (like Courier New)"], ["cursive", "cursive  (handwriting style)"]];
+  const LOOK = { bold: "font-weight:bold", italic: "font-style:italic", upper: "text-transform:uppercase", underline: "text-decoration:underline", spacing: "letter-spacing:12px", glow: "text-shadow:0 0 12px #ff007f,0 0 24px #ff007f" };
+  const make = () => {
+    const text = pick(d.SAMPLES);
+    if (Math.random() < .45) {
+      const [fam, label] = pick(FAM), options = shuffle(FAM.map(f => f[1]));
+      return { prompt: "🔎 Which KIND of font is this?", draw: h => h.append(el("div", { class: "stylebox", style: { background: "#121212", minHeight: "110px" } }, el("div", { style: { fontFamily: fam, fontSize: "46px", color: "#fff" } }, text))), options, answer: options.indexOf(label), explain: "Serif fonts have little feet, sans-serif fonts do not, monospace letters are all the same width." };
+    }
+    const [answer, look] = pick(d.PROPERTY_LOOKS), key = Object.keys(look)[0];
+    const options = shuffle([...sample(d.PROPERTY_LOOKS.map(x => x[0]).filter(x => x !== answer), 3), answer]);
+    return { prompt: "Which CSS line made the text look like this?", draw: h => h.append(el("div", { class: "stylebox", style: { background: "#121212", minHeight: "110px" } }, el("div", { style: `font-family:Arial,sans-serif;font-size:40px;color:#00ffcc;${LOOK[key]}` }, text))), options, answer: options.indexOf(answer), mono: true };
+  };
+  toolHead(p, "🎮 Font Detective", "Look closely at the letters!");
+  p.append(quickGame({ id: "font_detective", title: "🕵 Font Detective", rules: "Guess which KIND of font it is, or which CSS line made the text look that way.", make, color: "var(--yellow)" }));
+};
+
+// ---- CSS 4: Readable or Not? ----
+GAMES.topic2_step4 = p => {
+  const make = () => {
+    if (Math.random() < .2) { const good = pick(["#121212", "#1a1a2e", "#0d1117"]), options = shuffle([good, "#ff0000", "#ffff00", pick(["#00ff00", "#ff00ff"])]); return { prompt: "Which is the BEST background for a dark theme?", options, answer: options.indexOf(good), swatches: true, explain: "Very dark grey or navy - not bright colours!" }; }
+    let bg, fg, r;
+    do { bg = r2h(rnd(256), rnd(256), rnd(256)); fg = r2h(rnd(256), rnd(256), rnd(256)); r = contrast(bg, fg); } while (r > 2 && r < 5);
+    return { prompt: "Is this text EASY or HARD to read?", draw: h => h.append(el("div", { class: "stylebox", style: { background: bg, justifyContent: "center", minHeight: "120px" } }, el("div", { style: { color: fg, fontSize: "26px", fontWeight: 900, textAlign: "center" } }, "Can you read this sentence easily?"))), options: ["✅ Easy to read", "❌ Hard to read"], answer: r >= 5 ? 0 : 1, explain: `The contrast is ${r.toFixed(1)} : 1 (4.5 or more is easy to read).` };
+  };
+  toolHead(p, "🎮 Readable or Not?", "Can people read it?");
+  p.append(quickGame({ id: "readable", title: "👓 Readable or Not?", rules: "Designers make sure everyone can read their text. Look at each colour pair and decide fast: easy or hard to read?", make, rounds: 12, seconds: 8, color: "var(--cyan)" }));
+};
+
+// ---- CSS 5: Fix the Navbar ----
+GAMES.topic2_step5 = p => {
+  const fixes = dataOf("topic2_step5").FIXES;
+  toolHead(p, "🎮 Fix the Navbar", "Oh no! This website menu is BROKEN. Choose the right CSS line to fix each problem - the menu gets better after every fix.");
+  const box = el("div", { class: "game", style: { "--c": "var(--pink)" } }); p.append(box);
+  let flags, stage, mistakes;
+  function menu() { box.innerHTML = ""; box.append(el("h3", {}, "🔧 Fix the Navbar"), el("p", {}, `${fixes.length} problems. Pick the CSS that fixes each one. Fewer mistakes = more stars!`), el("p", { class: "best" }, `🏅 Your best: ${getBest("fix_navbar")} ⭐ out of 3`), btn("▶ Start fixing", start, "big")); }
+  function start() { flags = Object.fromEntries(fixes.map(f => [f[1], true])); stage = 0; mistakes = 0; show(); }
+  function preview() {
+    const f = flags, dark = !f.plain;
+    const ul = `margin:0;padding:10px ${f.bullets ? "34px" : "16px"};list-style-type:${f.bullets ? "disc" : "none"};display:${f.stacked ? "block" : "flex"};flex-wrap:wrap;background:${dark ? "#1e1e2f" : "#ffffff"}`;
+    const a = `color:${f.blue ? "#0000ee" : "#00ffcc"};text-decoration:${f.underline ? "underline" : "none"}`;
+    const links = ["Home", "Coding", "Robotics", "YouTube"].map(n => `<li style="color:${dark ? "#fff" : "#333"}"><a href="#" style="${a}">${n}</a></li>`).join("");
+    return el("div", { class: "fixnav" + (f.hover ? "" : " hov"), html: `<nav><ul style="${ul}">${links}</ul></nav>${Object.values(f).every(v => !v) ? '<p class="done">🎉 The navbar is FIXED! Point at the links!</p>' : ""}` });
+  }
+  function css() {
+    const f = flags, ul = [["list-style-type: none;", "bullets"], ["display: flex;", "stacked"]].filter(x => !f[x[1]]).map(x => "  " + x[0]), a = [["text-decoration: none;", "underline"], ["color: #00ffcc;", "blue"]].filter(x => !f[x[1]]).map(x => "  " + x[0]), out = [];
+    if (!f.plain) out.push("nav {", "  background-color: #1e1e2f;", "}");
+    if (ul.length) out.push("nav ul {", ...ul, "}");
+    if (a.length) out.push("nav a {", ...a, "}");
+    if (!f.hover) out.push("nav a:hover {", "  background-color: #ff007f;", "}");
+    return out.join("\n") || "/* nothing fixed yet */";
+  }
+  function show() {
+    const [problem, flag, right, wrong, why] = fixes[stage];
+    let solved = false;
+    const mist = el("span", { class: "muted", style: { marginLeft: "auto" } }, `Mistakes: ${mistakes}`), fb = el("p", { class: "fb" }), next = el("div"), prevBox = el("div", {}, preview()), cssBox = el("pre", { class: "code snippet", html: highlight(css(), true) });
+    const opts = el("div", { class: "opts" }, shuffle([...wrong, right]).map(o => {
+      const b = el("button", { type: "button", class: "opt mono" }, o);
+      b.addEventListener("click", () => {
+        if (solved) return;
+        if (o === right) {
+          solved = true; flags[flag] = false; b.classList.add("right"); fb.className = "fb good"; fb.textContent = "✅ Fixed!  " + why;
+          prevBox.innerHTML = ""; prevBox.append(preview()); cssBox.innerHTML = highlight(css(), true);
+          next.append(stage === fixes.length - 1 ? btn("See my stars 🏆", finish) : btn("Next problem ▶", () => { stage++; show(); }));
+        } else { mistakes++; mist.textContent = `Mistakes: ${mistakes}`; mist.style.color = "var(--red)"; b.classList.add("wrong"); fb.className = "fb badf"; fb.textContent = "❌ That does not fix it. Try another one!"; }
+      });
+      return b;
+    }));
+    box.innerHTML = "";
+    box.append(el("div", { class: "gtop" }, el("span", {}, `Problem ${stage + 1} / ${fixes.length}`), mist), el("p", { class: "prompt", style: { color: "var(--yellow)", marginTop: "10px" } }, "🛠 " + problem), prevBox, el("div", { style: { height: "12px" } }), opts, fb, el("p", { class: "muted" }, "Your CSS so far:"), cssBox, next);
+  }
+  function finish() {
+    const s = mistakes === 0 ? 3 : mistakes <= 3 ? 2 : 1, [best, isNew] = record("fix_navbar", s);
+    box.innerHTML = "";
+    box.append(el("h3", {}, "🏆 You fixed the navbar!"), el("div", { class: "stars" }, "★".repeat(s) + "☆".repeat(3 - s)), el("p", { style: { fontWeight: 900 } }, `Mistakes: ${mistakes}`), el("p", { style: { fontWeight: 900, color: isNew ? "var(--green)" : "var(--grey)", margin: "6px 0" } }, isNew ? "🎉 NEW BEST!" : `Your best: ${best} ⭐`), el("p", { style: { marginBottom: "12px" } }, "Now build your own in the Navbar Builder tab!"), el("div", { class: "btns" }, btn("↻ Play Again", start), btn("📜 Menu", menu, "dark")));
+  }
+  menu();
+};
+
+// =============================================================
+//  PAGES: home and the step apps
+// =============================================================
+const view = document.getElementById("view");
+let current = null;
+
+function buildLearn(pid, p, showTab, tabs) {
+  const L = D.steps[pid].lesson, [, t, n, name] = INFO[pid];
+  p.append(el("p", { class: "lead", style: { marginTop: "14px" } }, L.intro));
+  const inside = panel("🚀 Inside this app", "var(--cyan)");
+  tabs.slice(1).forEach((tb, i) => inside.append(el("div", { class: "itm" }, btn(tb[0], () => showTab(i + 1), "small dark"), el("span", {}, tb[2]))));
+  p.append(inside);
+  L.sections.forEach(([title, text]) => p.append(h3(title), el("p", { class: "pre" }, text)));
+  const br = browser(pid + ".html", 300);
+  const cb = codeBox({ code: L.code.replace(/\n$/, ""), name: pid + ".html", check: t === 1, onChange: debounce(v => br.show(v), 300) });
+  p.append(h3("💻 Example Code"), el("p", { class: "muted" }, "You can EDIT this code - the page below changes as you type!"), cb.el, br.el);
+  br.show(cb.get());
+  p.append(infoBox("⭐ Remember", L.points, "var(--cyan)"), infoBox("💡 Pro Tip", [L.tip], "var(--yellow)", ""));
+  p.append(h3("🧠 Quick Quiz"), ...L.quiz.map(quizCard), el("div", { style: { marginTop: "16px" } }, btn("✅ I finished this lesson!", () => { setDone(pid, true); toast("✅ Step marked as complete!"); }, "green big")));
+}
+
+function renderStep(pid) {
+  const [, t, n, name] = INFO[pid], S = D.steps[pid], L = S.lesson, topic = D.topics[t - 1];
+  view.innerHTML = "";
+  const doneB = el("button", { type: "button", "data-donebtn": pid, onclick: () => setDone(pid, !isDone(pid)) }); drawDoneBtn(doneB, pid);
+  view.append(el("div", { class: "stephead" }, el("div", { style: { flex: "1 1 380px" } }, el("h1", {}, `${L.emoji} Step ${n}: ${name}`), el("p", { class: "crumb" }, `${topic.title.split(":")[0]}  •  Step ${n} of ${topic.steps.length}`)), el("div", { class: "btns" }, btn("⌂ Home", () => go("home"), "small dark"), doneB)));
+  view.append(el("div", { class: "dotsrow", "aria-hidden": "true" }, topic.steps.map(([sid]) => el("b", { class: sid === pid ? "now" : isDone(sid) ? "done" : "" }))));
+  const tabs = [["📖 Learn", "learn", "Read the lesson, try the code, take the quiz"], ...L.tabs.map(([tx, , about], i) => [clean(tx), i === 0 ? "tool" : "game", about])];
+  const anchor = el("div"), bar = el("div", { class: "tabsbar", role: "tablist" }), holder = el("div"), panels = {}, buttons = [];
+  function showTab(i) {
+    buttons.forEach((b, j) => b.setAttribute("aria-selected", i === j));
+    Object.values(panels).forEach(x => { x.hidden = true; });
+    if (!panels[i]) {
+      const p = el("div", { role: "tabpanel" }); panels[i] = p; holder.append(p);
+      try { const kind = tabs[i][1]; if (kind === "learn") buildLearn(pid, p, showTab, tabs); else (kind === "tool" ? TOOLS : GAMES)[pid](p); }
+      catch (err) { console.error(err); p.append(el("p", { class: "fb badf" }, "Oops! Something went wrong here: " + err.message)); }
+    }
+    panels[i].hidden = false;
+    const top = anchor.getBoundingClientRect().top + window.scrollY - 64;
+    if (window.scrollY > top) window.scrollTo({ top });
+  }
+  tabs.forEach((tb, i) => { const b = btn(tb[0], () => showTab(i)); b.setAttribute("role", "tab"); buttons.push(b); bar.append(b); });
+  view.append(anchor, bar, holder);
+  const i = STEPS.findIndex(s => s[0] === pid), pn = el("div", { class: "prevnext" });
+  pn.append(i > 0 ? btn(`◀ Previous: ${STEPS[i - 1][3]}`, () => go(STEPS[i - 1][0]), "dark") : el("span"));
+  pn.append(i < STEPS.length - 1 ? btn(`${STEPS[i + 1][1] === t ? "Next" : "Next Topic"}: ${STEPS[i + 1][3]} ▶`, () => go(STEPS[i + 1][0])) : btn("🏁 Back to Home", () => go("home"), "cyan"));
+  view.append(pn, el("hr", { class: "neon" }), el("h2", { class: "big" }, "📚 All UBverse Lessons"), ...lessonTables(pid), footer());
+  showTab(0);
+}
+
+const LAB_SVG = `<svg viewBox="0 0 560 300" role="img" aria-label="Neon drawing of the UBverse tech lab"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1040"/><stop offset="1" stop-color="#07071a"/></linearGradient><radialGradient id="rg"><stop offset="0" stop-color="#ff007f" stop-opacity=".55"/><stop offset="1" stop-color="#ff007f" stop-opacity="0"/></radialGradient></defs><rect width="560" height="300" fill="url(#lg)"/><g stroke="#1d1d4a">${Array.from({ length: 23 }, (_, i) => `<line x1="${i * 25}" y1="0" x2="${i * 25}" y2="300"/>`).join("")}${Array.from({ length: 12 }, (_, i) => `<line x1="0" y1="${i * 25}" x2="560" y2="${i * 25}"/>`).join("")}</g><circle cx="280" cy="120" r="110" fill="url(#rg)"/><g fill="none" stroke-width="4"><circle cx="280" cy="120" r="64" stroke="#ff007f"/><ellipse cx="280" cy="120" rx="96" ry="30" stroke="#00ffcc" transform="rotate(25 280 120)"/><ellipse cx="280" cy="120" rx="96" ry="30" stroke="#ffcc00" transform="rotate(-25 280 120)"/></g><circle cx="280" cy="120" r="14" fill="#ff007f"/><rect x="40" y="200" width="150" height="70" rx="10" fill="#1e1e2f" stroke="#00ffcc" stroke-width="3"/><text x="58" y="232" fill="#00ffcc" font-family="JetBrains Mono, monospace" font-size="16">&lt;h1&gt;Hi&lt;/h1&gt;</text><text x="58" y="256" fill="#ff007f" font-family="JetBrains Mono, monospace" font-size="16">p { color }</text><rect x="380" y="196" width="140" height="78" rx="12" fill="#1e1e2f" stroke="#ffcc00" stroke-width="3"/><circle cx="420" cy="235" r="16" fill="#ffcc00"/><circle cx="472" cy="235" r="16" fill="#00ffcc"/><text x="280" y="285" text-anchor="middle" fill="#ffffff" font-family="Orbitron, sans-serif" font-size="20" font-weight="900">UBverse Tech Setup Lab</text></svg>`;
+
+function renderHome() {
+  view.innerHTML = "";
+  let photo = null; try { photo = localStorage.getItem("ubverse_photo"); } catch (e) {}
+  const pic = el("div", { class: "labpic", html: photo ? "" : LAB_SVG });
+  if (photo) pic.append(el("img", { src: photo, alt: "UBverse Tech Setup Lab" }));
+  const file = el("input", { type: "file", accept: "image/*", hidden: true });
+  file.addEventListener("change", () => {
+    const f = file.files[0]; if (!f) return;
+    const img = new Image();
+    img.onload = () => {
+      const w = Math.min(700, img.width), h = Math.round(img.height * w / img.width), c = el("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
+      const url = c.toDataURL("image/jpeg", 0.85);
+      pic.innerHTML = ""; pic.append(el("img", { src: url, alt: "UBverse Tech Setup Lab" }));
+      try { localStorage.setItem("ubverse_photo", url); toast("📷 Photo saved on this tablet!"); } catch (e) { toast("📷 Photo shown (it could not be saved)."); }
+    };
+    img.src = URL.createObjectURL(f);
+  });
+  const next = STEPS.find(s => !isDone(s[0]));
+  view.append(
+    el("section", { class: "hero" }, el("h1", {}, "WELCOME TO THE UBVERSE"), el("p", { class: "pre" }, "THIS IS THE WORLD OF UBVERSE,\nHERE WE TALK ONLY ABOUT SCIENCE, TECH AND FUN.\nLET'S START OUR JOURNEY!"),
+      el("div", { class: "pills" }, el("span", { class: "pill", style: { color: "var(--cyan)" } }, "🔬 Science"), el("span", { class: "pill", style: { color: "var(--pink)" } }, "💻 Tech"), el("span", { class: "pill", style: { color: "var(--yellow)" } }, "🎮 Fun"), el("span", { class: "pill" }, "📚 12 Apps"))),
+    pic, el("div", { class: "btns", style: { justifyContent: "center" } }, btn("📷 Put my own photo here", () => file.click(), "small dark"), file),
+    el("section", { class: "card", style: { "--c": "var(--cyan)" } }, el("h3", {}, "👋 About Me"), el("ul", { class: "info", style: { listStyle: "none", paddingLeft: "4px", margin: 0 } }, ["My name is Utkarsh Bansal.", "I study in class 6.", "I am a tech lover!"].map(x => el("li", {}, "★  " + x)))),
+    el("section", { class: "card", style: { "--c": "var(--pink)" } }, el("h3", {}, "🧪 Welcome to my tech lab!"), el("p", {}, "Here at UBverse, we explore exciting science experiments, cool gadgets, robotics, and coding games."), el("p", { style: { marginTop: "6px" } }, "Every lesson is its own app with a Builder tool and a Game - tap any 'Go to Step' below!"), el("p", { style: { color: "var(--yellow)", fontWeight: 900, marginTop: "6px" } }, "Stay tuned for awesome tech updates!")),
+    el("hr", { class: "neon" }),
+    el("div", { class: "yt" }, "📺 Check out my YouTube Channel:", el("a", { class: "btn yellow", href: "https://www.youtube.com", target: "_blank", rel: "noopener" }, "▶ Subscribe to UBverse Channel")),
+    el("hr", { class: "neon" }),
+    next ? el("div", { class: "btns", style: { justifyContent: "center" } }, btn(`▶ Continue Learning: ${next[1] === 1 ? "Topic 1" : "Topic 2"}, Step ${next[2]} - ${next[3]}`, () => go(next[0]), "cyan big"))
+      : el("p", { style: { textAlign: "center", color: "var(--yellow)", fontWeight: 900, fontSize: "20px" } }, "🏆 You completed ALL the lessons. You are a UBverse Champion!"),
+    ...lessonTables(null), footer());
+}
+
+function render(v) {
+  current = v;
+  if (v === "home") renderHome(); else renderStep(v);
+  window.scrollTo(0, 0);
+}
+function go(v) {
+  render(v);
+  try { const h = v === "home" ? "home" : slugOf(v); if (location.hash !== "#" + h) location.hash = h; } catch (e) {}
+}
+window.addEventListener("hashchange", () => {
+  const h = location.hash.slice(1), v = FROM_SLUG[h] || "home";
+  if (v !== current && document.getElementById("app").hidden === false) render(v);
+});
+document.getElementById("logo").addEventListener("click", () => go("home"));
+
+// =============================================================
+//  START SCREEN (stars + typing + rocket)
+// =============================================================
+const startEl = document.getElementById("start"), sc = document.getElementById("stars"), sctx = sc.getContext("2d");
+let warp = 1, launching = false;
+const starList = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), s: 0.2 + Math.random(), r: Math.random() * 1.8 + 0.6, c: Math.random() < .15 ? pick(["#00ffcc", "#ff007f"]) : "#ffffff" }));
+function starFrame() {
+  if (startEl.hidden) return;
+  const w = sc.clientWidth, h = sc.clientHeight, r = window.devicePixelRatio || 1;
+  if (sc.width !== w * r) { sc.width = w * r; sc.height = h * r; }
+  sctx.setTransform(r, 0, 0, r, 0, 0); sctx.fillStyle = "#121212"; sctx.fillRect(0, 0, w, h);
+  starList.forEach(st => { st.y += st.s * warp / 600; if (st.y > 1) { st.y = 0; st.x = Math.random(); } sctx.fillStyle = st.c; sctx.fillRect(st.x * w, st.y * h, st.r, st.r * (warp > 2 ? warp : 1)); });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(starFrame);
+}
+const typedText = "THIS IS THE WORLD OF UBVERSE,\nHERE WE TALK ONLY ABOUT SCIENCE, TECH AND FUN.\nLET'S START OUR JOURNEY!";
+let typed = 0;
+(function typeMore() { if (startEl.hidden) return; document.getElementById("typed").textContent = typedText.slice(0, typed) + (typed < typedText.length ? "_" : ""); if (typed++ < typedText.length) setTimeout(typeMore, 35); })();
+function openApp(v) {
+  startEl.hidden = true; document.getElementById("app").hidden = false;
+  refreshProgress(); render(v);
+}
+function launch() {
+  if (launching) return; launching = true;
+  startEl.classList.add("go");
+  const t0 = performance.now();
+  (function speed() { warp = 1 + (performance.now() - t0) / 40; if (warp < 30 && !startEl.hidden) requestAnimationFrame(speed); })();
+  setTimeout(() => { startEl.classList.add("hide"); setTimeout(() => { openApp("home"); try { location.hash = "home"; } catch (e) {} }, 380); }, 950);
+}
+document.getElementById("startBtn").addEventListener("click", launch);
+document.addEventListener("keydown", e => { if (e.key === "Enter" && !startEl.hidden) launch(); });
+
+const firstHash = location.hash.slice(1);
+if (FROM_SLUG[firstHash]) openApp(FROM_SLUG[firstHash]);
+else if (firstHash === "home") openApp("home");
+else starFrame();
+window.UB_TEST = { go, STEPS, TOOLS, GAMES, store, checkHtml, highlight };
+}
+
+</script>
+</body>
+</html>
